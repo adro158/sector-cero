@@ -4,7 +4,8 @@ extends Control
 ## SALA, y el código con UNIRSE. En la sala: el código (el anfitrión lo dicta
 ## a los demás), los jugadores con su personaje, los botones para elegir
 ## personaje (los de otros, apagados), EMPEZAR (solo el anfitrión, con dos o
-## más) y SALIR DE LA SALA. Lo que habla con la red lo hace globales/red.gd.
+## más) y SALIR DE LA SALA. Lo que habla con la red lo hace globales/red.gd, y
+## las piezas con que se dibuja están en piezas_sala_red.gd.
 ##
 ## Sin class_name: lo crea el menú con preload.
 
@@ -13,19 +14,14 @@ signal cerrado
 const Red := preload("res://globales/red.gd")
 const CodigoSala := preload("res://globales/codigo_sala.gd")
 const Cuenta := preload("res://globales/cuenta.gd")
+const Piezas := preload("res://escenas/red/piezas_sala_red.gd")
 ## En el orden del equipo (cambio_personaje.gd): el índice es el personaje.
 const PERSONAJES: Array[DatosPersonaje] = [
 	preload("res://recursos/personajes/datos/espadachin.tres"),
 	preload("res://recursos/personajes/datos/mago.tres"),
 	preload("res://recursos/personajes/datos/segador.tres"),
 ]
-const ANCHO := 460.0
-## Iconos de red (lote de la interfaz de red), 8 de 12x12: 0 en uso, 1
-## jugador y 2 anfitrión son los de la sala.
-const ICONOS := preload("res://medios/interfaz/red_iconos.png")
-const ICONO_EN_USO := 0
-const ICONO_JUGADOR := 1
-const ICONO_ANFITRION := 2
+const ANCHO := Piezas.ANCHO
 const PARTIDA := "res://escenas/juego.tscn"
 
 var _inicio: VBoxContainer
@@ -48,16 +44,16 @@ func _ready() -> void:
 	var titulo := EstiloInterfaz.etiqueta("JUGAR EN RED", 36, EstiloInterfaz.NEON)
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caja.add_child(titulo)
-	caja.add_child(_parrafo("De 2 a 3 jugadores en la misma red (la de clase o la de casa). Uno crea la sala y los demás se unen con su código.", EstiloInterfaz.TEXTO_SUAVE))
+	caja.add_child(Piezas.parrafo("De 2 a 3 jugadores en la misma red (la de clase o la de casa). Uno crea la sala y los demás se unen con su código.", EstiloInterfaz.TEXTO_SUAVE))
 
 	_inicio = VBoxContainer.new()
 	_inicio.add_theme_constant_override("separation", 10)
-	_nombre = _campo(_inicio, "Tu nombre en la sala", 14)
+	_nombre = Piezas.campo(_inicio, "Tu nombre en la sala", 14)
 	_crear_sala = EstiloInterfaz.boton("CREAR SALA", _crear, ANCHO)
 	_inicio.add_child(_crear_sala)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	_codigo = _campo(fila, "Código de la sala (o su IP)", 15)
+	_codigo = Piezas.campo(fila, "Código de la sala (o su IP)", 15)
 	_codigo.custom_minimum_size.x = ANCHO - 170.0
 	_codigo.text_submitted.connect(func(_texto): _unirse())
 	fila.add_child(EstiloInterfaz.boton("UNIRSE", _unirse, 160))
@@ -83,7 +79,7 @@ func _ready() -> void:
 	_sala.add_child(EstiloInterfaz.boton("SALIR DE LA SALA", _salir_de_la_sala, ANCHO))
 	caja.add_child(_sala)
 
-	_estado = _parrafo("", EstiloInterfaz.DERROTA)
+	_estado = Piezas.parrafo("", EstiloInterfaz.DERROTA)
 	caja.add_child(_estado)
 	_volver = EstiloInterfaz.segun_mando(EstiloInterfaz.boton("", cerrar), "VOLVER  [Esc]", "VOLVER  [B]") as Button
 	_volver.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -198,49 +194,11 @@ func _mostrar() -> void:
 		hijo.queue_free()
 	var ocupados := []
 	for jugador in red.jugadores():
-		var personaje: DatosPersonaje = PERSONAJES[jugador.personaje]
 		ocupados.append(jugador.personaje)
-		var tu: String = "  (tú)" if jugador.id == red.mi_id() else ""
-		# Delante, la corona del anfitrión o el icono de jugador.
-		var fila := HBoxContainer.new()
-		fila.add_theme_constant_override("separation", 8)
-		var icono := TextureRect.new()
-		icono.texture = _icono(ICONO_ANFITRION if jugador.id == 1 else ICONO_JUGADOR)
-		icono.custom_minimum_size = Vector2(24.0, 24.0)
-		icono.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icono.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icono.modulate = personaje.color
-		fila.add_child(icono)
-		fila.add_child(EstiloInterfaz.etiqueta("%s  ·  %s%s" % [jugador.nombre, personaje.nombre, tu], 16, personaje.color))
-		_lista.add_child(fila)
+		_lista.add_child(Piezas.fila_jugador(jugador.nombre, PERSONAJES[jugador.personaje], jugador.id == 1, jugador.id == red.mi_id()))
 	# Los personajes que ya lleva alguien, apagados y con el candado.
 	for indice in _elegir.size():
 		_elegir[indice].disabled = indice in ocupados
-		_elegir[indice].icon = _icono(ICONO_EN_USO) if indice in ocupados else null
+		_elegir[indice].icon = Piezas.icono(Piezas.ICONO_EN_USO) if indice in ocupados else null
 	_empezar.visible = red.es_anfitrion()
 	_empezar.disabled = red.jugadores().size() < 2
-
-
-## Un icono de 12x12 de la tira de iconos de red.
-func _icono(indice: int) -> AtlasTexture:
-	var trozo := AtlasTexture.new()
-	trozo.atlas = ICONOS
-	trozo.region = Rect2(indice * 12.0, 0.0, 12.0, 12.0)
-	return trozo
-
-
-func _campo(padre: Control, ayuda: String, largo: int) -> LineEdit:
-	var campo := LineEdit.new()
-	campo.placeholder_text = ayuda
-	campo.max_length = largo
-	campo.custom_minimum_size = Vector2(ANCHO, 0)
-	padre.add_child(campo)
-	return campo
-
-
-func _parrafo(texto: String, color: Color) -> Label:
-	var etiqueta := EstiloInterfaz.etiqueta(texto, 14, color)
-	etiqueta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	etiqueta.custom_minimum_size = Vector2(ANCHO, 0)
-	etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return etiqueta
