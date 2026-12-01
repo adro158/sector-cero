@@ -1,3 +1,10 @@
+# 01/12/2026 — Adam — El PR de partir-red (#52)
+
+**Participantes:** Adam (con Claude Code), en el instituto (VM). Misma
+sesión que `2026-12-01_adam_misiones-pausa.md` (en la rama
+`adam/misiones-pausa`, PR #51), donde van las horas: 2 h, 63 h acumuladas.
+Este fichero va aparte porque cada rama lleva el suyo.
+
 
 ## Después: el PR de `adam/partir-red` (#52)
 
