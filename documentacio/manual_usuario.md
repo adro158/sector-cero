@@ -161,6 +161,9 @@ teclas al tocar el teclado o el ratón.
   - **Misiones:** 3 diarias y 3 semanales (una de un personaje), con su
     progreso y lo que dan. Puedes cambiar una diaria al día. La primera
     partida de cada día da unos bits más por los días seguidos (la racha).
+    Mientras juegas, las que te faltan salen arriba a la derecha con lo que
+    llevas contando esa partida, y en la pausa (Esc) salen todas. Lo que
+    completas en una partida («LISTA») se cobra al acabarla.
   - **Pase:** la Temporada 1, 30 niveles. Sube con lo que aguantas en cada
     partida (el doble en red) y con las misiones; cada nivel da su premio
     solo. Las skins S y S+ solo salen aquí.
