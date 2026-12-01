@@ -128,10 +128,12 @@ func misiones() -> Array:
 ## en la pausa y el HUD (de Adam, issue #48). parciales: lo que lleva la
 ## partida, con las claves de partida_terminada que ya se saben (tiempo y
 ## eliminados). Solo para enseñar: no guarda ni cobra nada; eso sigue siendo
-## al acabar.
+## al acabar. Por eso las renueva sin guardar el fichero: se pide cada segundo,
+## también en las partidas del simulador, que no deben tocar la cartera.
 func misiones_en_partida(parciales: Dictionary) -> Array:
 	var partida: Dictionary = _contador.resumen(parciales)
-	var lista := misiones()
+	Misiones.renovar(_fichero, hoy())
+	var lista := Misiones.lista(_fichero)
 	for mision in lista:
 		var datos := Misiones.por_id(mision.id)
 		if mision.hecha or datos.is_empty():
