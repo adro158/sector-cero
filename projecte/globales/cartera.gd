@@ -124,6 +124,24 @@ func misiones() -> Array:
 	return Misiones.lista(_fichero)
 
 
+## Las de ahora contando también la partida que se está jugando, para verlas
+## en la pausa y el HUD (de Adam, issue #48). parciales: lo que lleva la
+## partida, con las claves de partida_terminada que ya se saben (tiempo y
+## eliminados). Solo para enseñar: no guarda ni cobra nada; eso sigue siendo
+## al acabar.
+func misiones_en_partida(parciales: Dictionary) -> Array:
+	var partida: Dictionary = _contador.resumen(parciales)
+	var lista := misiones()
+	for mision in lista:
+		var datos := Misiones.por_id(mision.id)
+		if mision.hecha or datos.is_empty():
+			continue
+		var suma := Misiones.avance(datos, partida)
+		var total: int = maxi(mision.progreso, suma) if datos.get("mejor", false) else mision.progreso + suma
+		mision.progreso = mini(total, mision.objetivo)
+	return lista
+
+
 ## Si hoy aún se puede cambiar una misión diaria.
 func puede_cambiar() -> bool:
 	return _fichero.get_value("misiones", "cambio_usado", "") != hoy()
