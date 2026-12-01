@@ -27,6 +27,9 @@ var _pide := -1
 var _votos := {}
 ## Si este ordenador está parado por la votación.
 var _parado := false
+## Si el menú de pausa está abierto aquí: partida_red.gd no manda lo que se
+## pulsa (_quieto_con_el_menu).
+var menu_abierto := false
 
 
 func _init(partida: Node, vista: Control) -> void:
@@ -43,12 +46,32 @@ func _ready() -> void:
 ## Esc en este ordenador (el menú de pausa avisa con juego_pausado): true abre
 ## el menú y pide parar; false lo cierra (CONTINUAR) y, si la pidió él, sigue.
 func _al_abrir_menu(abierto: bool) -> void:
+	_quieto_con_el_menu(abierto)
 	if not Red.actual.es_anfitrion():
 		Red.actual.enviar_entrada({"pausa": abierto}, true)
 	elif abierto:
 		pedir(1)
 	else:
 		seguir(1)
+
+
+## Con el menú abierto la partida puede seguir (si no se ha parado votando):
+## el jugador de aquí se queda quieto y no cambia ni lanza la ulti, porque las
+## flechas o el mando del menú le moverían por la partida. Hasta el 24/11
+## estaba en partida_red.gd.
+func _quieto_con_el_menu(abierto: bool) -> void:
+	menu_abierto = abierto
+	var local: Node = _partida.get_parent().get_node("Jugador")
+	for parte in ["CambioPersonaje", "Ultis"]:
+		local.get_node(parte).set_process_unhandled_input(not abierto)
+	# El clic de apuntar del Mago va por _input: también fuera, y sin mira.
+	local.get_node("Ultis").set_process_input(not abierto)
+	if abierto:
+		local.get_node("Ultis").cancelar_mira()
+	# En el anfitrión se mueve con el teclado: se le para como a los de la red.
+	if Red.actual.es_anfitrion():
+		local.por_red = abierto
+		local.direccion_red = Vector2.ZERO
 
 
 ## En el anfitrión: lo que llega de los clientes (partida_red.gd).

@@ -4,8 +4,8 @@ Resumen en castellano de lo que pide el profesor, contrastado con lo que hay hec
 El texto original, que es la fuente de verdad, está en `enunciat.md`; la plantilla
 del primer informe, en `primer_seguiment.md`.
 
-**Estado verificado el 29/10/2026** contra la bitácora (hasta la sesión 19) y
-contra el código del repositorio. Se actualiza al cerrar cada sesión, junto con
+**Estado verificado el 24/11/2026** contra la bitácora, GitHub (PR, issues y
+releases) y el código del repositorio. Se actualiza al cerrar cada sesión, junto con
 la bitácora y las casillas de `planificacion.md`.
 
 ## Qué es esto, en tres líneas
@@ -93,11 +93,13 @@ cualquier fragmento del código. Todo está preparado en `presentacion.md`.
 
 ## Lo que queda por hacer, en orden de prioridad
 
-Puesto al día el 27/10, al cerrar la sesión 18 (36 h de 60), y el 29/10, al
-cerrar la sesión 19 (38 h de 60; las horas de la nube, sin apuntar). Lo hecho está en la bitácora, en la sesión
-que se indica; aquí solo queda lo que falta y lo necesario para hacerlo.
+Puesto al día el 24/11. Lo hecho está en la bitácora (desde el 05/11, un
+fichero por sesión en `bitacora/`); aquí solo queda lo que falta y lo
+necesario para hacerlo.
 
-**Publicado:** la última es la **v1.24** (25/11, de Alan: la cartera, con
+**Publicado:** la última es la **v1.25** (27/11, de Alan: las misiones
+que se repetían al día siguiente empiezan de cero; #49). Antes, la **v1.24**
+(25/11, de Alan: la cartera, con
 los bits, las misiones, el pase, los logros, la tienda y el perfil, y la
 interfaz de skins; PR #40 a #46; novedades en
 `documentacio/novedades/v1.24.txt`). Antes, la **v1.23** (24/11, de Adam:
@@ -144,33 +146,39 @@ cercano. Novedades en `documentacio/novedades/v1.10.txt`.
   la mitad.
 
 El lote 11 ya salió en la v1.11; en la fusión se quedó la versión de la nube,
-que es la misma más el reposo y el tajo nuevo. Sin novedades escritas aún
-para la próxima versión: escribirlas antes de subir su etiqueta. **Lo de los
-jefes (puntos 8 y 9) quedó sin hacer:** Adam lo dejó para casa, porque además
-de programarlo hay que medir el equilibrio y probarlo.
+que es la misma más el reposo y el tajo nuevo.
 
-**Se publicó sin volver a medir el equilibrio** (Adam lo dejó para más
-adelante): el tiempo de golpe y la sacudida cambian un poco las partidas, y
-el Espadachín apunta solo (el bot ya apuntaba, así que debería moverse
-poco). Falta medirlo con 100 partidas por dificultad (punto 7).
+**El equilibrio no se ha vuelto a medir con 100 partidas desde el 23/10**
+(78 / 49 / 13). Desde entonces han cambiado el tiempo de golpe, la sacudida,
+el Espadachín, los jefes de la sesión 19 y el balance de la #27 (v1.22).
+Falta medirlo (punto 7), mejor en casa, que es más rápido.
 
 ### Siguiente
 
-- **El balance de los jefes (issue #27, pedido por Adam el 18/11):** hecha la
-  primera parte en el PR #29, sin fusionar
-  (`bitacora/2026-11-18_adam_balance-jefes.md`):
-  - el rebote del Ping ya no vuelve al jefe que acaba de golpear
-  - más horda al invocar
-  - la jaula solo encierra al jugador
+En orden (24/11):
+1. **Jugar la v1.22:** los dos jefes con el balance nuevo (solo lo ha
+   medido el simulador, con 2 partidas desde el minuto 10 y 2 desde el 15) y
+   en red con dos ordenadores (issue #15).
+2. **Medir el equilibrio** con 100 partidas por dificultad (punto 7).
+3. **Las misiones, los bits y el pase de batalla** (Alan, issue #16): el
+   diseño, decidido y aprobado por Adam el 19/11 en un comentario de la #16
+   (misiones diarias y semanales, la moneda «bits», el pase de la
+   Temporada 1 con 30 niveles y la tienda). Sin empezar. Lo que tiene que
+   hacer Alan al volver, en la issue #34.
+4. **El PR #52 de `adam/partir-red`** (24/11, abierto el 01/12):
+   `partida_red.gd`, `sala_red.gd` y `red.gd` partidos (de 260, 246 y 255
+   líneas a 199, 203 y 233, con el perfil del pase de Alan dentro). Lo revisa
+   Alan.
+5. **Los scripts largos de la partida**, para la defensa: `gestor_enemigos.gd`
+   (507), `jefe.gd` (489), `cambio_personaje.gd` (477), `jefe_final.gd`
+   (385)... De uno en uno, con el simulador.
+6. **Al final:** lo de «Para la entrega».
 
-  Faltan la vida de las anclas y que la embestida de Kernel Panic escale con
-  la velocidad del jugador.
-- **El panel técnico (F3) con sprites:** rematado el 02/11 (sesión 20),
-  sin publicar todavía. Falta verlo en casa, con la GPU de verdad: que la
-  escala de los fps se ajuste bien a 1000-2500 fps. Las vistas previas y
-  la referencia del zip siguen sin commitear en la carpeta del repo de casa;
-  también están en el zip de la rama `zips-lotes`.
-- **Opciones nuevas: hechas el 02/11 (sesión 20)**, sin publicar. Límite y
+**Cosas sueltas de antes que siguen pendientes:**
+- **El panel técnico (F3) con sprites:** publicado (v1.13 y v1.14). Falta
+  verlo en casa, con la GPU de verdad: que la escala de los fps se ajuste
+  bien a 1000-2500 fps.
+- **Opciones nuevas: hechas el 02/11 (sesión 20)**, publicadas en la v1.13. Límite y
   contador de fps, reducir destellos, números de daño, volumen general y
   silencio al cambiar de ventana. Falta en casa: que «la pantalla» deje el
   juego a 240 fps en el monitor de Adam y que el contador lo enseñe. Lo
@@ -190,7 +198,7 @@ poco). Falta medirlo con 100 partidas por dificultad (punto 7).
   - sin cambios en `project.godot` ni `class_name` nuevos: no hay que subir
     `EJECUTABLE_MINIMO`
 
-### F3 nuevo (decidido y hecho el 05/11, sin publicar)
+### F3 nuevo (decidido y hecho el 05/11, publicado en la v1.14)
 
 Adam: el F3 de la v1.13 es muy grande y abajo a la derecha choca con el
 panel del equipo (C), que sale a la derecha. Decidido:
@@ -209,9 +217,9 @@ panel del equipo (C), que sale a la derecha. Decidido:
     mejoras
 - quitar «experiencia» y «eliminados»
 - hecho, con sus assets (bitácora, sesión 21, «El F3 nuevo»); falta verlo
-  en casa y publicarlo
+  en casa
 
-### La barra del equipo, más pequeña (hecho el 05/11, sin publicar)
+### La barra del equipo, más pequeña (hecho el 05/11, publicado en la v1.14)
 
 Adam: se veía muy grande. Decidido (ventana de preguntas): la barra de abajo,
 a la mitad. Pasa de 640 × 158 px a 520 × 96; los consejos bajan con ella.
@@ -264,7 +272,7 @@ Fusionado (PR #4) y publicado en la v1.16. Falta que Adam lo vea jugando.
 `panel_cuenta.gd` sigue pasando de las ~200 líneas (217; ya tenía
 211).
 
-### El panel del equipo (C) con sprites (hecho el 13/11, en su rama)
+### El panel del equipo (C) con sprites (hecho el 13/11, publicado en la v1.17)
 
 Adam trajo las piezas en un zip (`lote_equipo_panel.zip`, hechas con Claude
 en el chat) y pidió pasar el panel de la C de una caja con texto a fichas
@@ -275,10 +283,9 @@ glitch del caído, la vida, la ulti (con su destello al estar lista) y la
 herramienta con su resistencia (en rojo desde el 40 %). Decidido por Adam
 (13/11): el tamaño de la referencia (232 × unos 218 px, un poco más alto
 que el del 05/11) y del mismo tamaño con «Texto grande», como la barra del
-equipo y el F3. Falta el PR (al decir Adam «ya he acabado») y verlo
-jugando.
+equipo y el F3. Fusionado y publicado en la v1.17; falta verlo jugando.
 
-### La cartera: bits, misiones, pase de batalla y tienda (Alan, 19/11, en sus ramas)
+### La cartera: bits, misiones, pase de batalla y tienda (Alan, 19 a 25/11, publicada en la v1.24)
 
 El plan de Adam del 19/11 (issue #16: misiones diarias y semanales, la
 moneda «bits» y el pase), con lo que eligió Alan (misiones de personaje,
@@ -311,10 +318,10 @@ fases, cada una en su rama y su PR, que se fusionan en orden:
    Bitácora: `2026-11-25_alan_interfaz-skins.md`.
 
 Probado en headless (37 comprobaciones de la cartera, el perfil en red con
-dos copias) y con capturas; el simulador, igual que siempre. Falta: que Adam
-lo revise y fusionarlo, y medir los números jugando.
+dos copias) y con capturas; el simulador, igual que siempre. Revisado por
+Adam en persona y publicado en la v1.24. Falta medir los números jugando.
 
-### Las skins (Alan, 17 y 18/11, en sus ramas)
+### Las skins (Alan, 17 a 19/11, publicadas en la v1.22)
 
 Alan trajo las 11 skins del Mago (`lote_skins_mago.zip`, hechas con Claude
 en el chat) y las montó con su Claude Code (issue #16; bitácora,
@@ -338,13 +345,34 @@ en el chat) y las montó con su Claude Code (issue #16; bitácora,
   (`bitacora/2026-11-18_alan_skins-espadachin.md` y
   `bitacora/2026-11-18_alan_skins-segador.md`).
 
-Falta: que Adam revise los PR #21, #22 y el de las skins del Espadachín y
-el Segador, y fusionarlos en ese orden, y **decidir el pase de batalla**:
-Alan aún no sabe cómo será; las opciones (por partidas, por retos, mezcla
-o en la cuenta) están en `bitacora/2026-11-18_alan_skins-espadachin.md`.
-La tienda y el gacha de la #16, más adelante.
+Revisados por Adam y fusionados (PR #21, #22 y #28, 19/11), y **publicados
+en la v1.22**. Los dos detalles de la revisión (el resumen final con la skin
+de quien llevó cada personaje y solo skins con sentido por red) entraron el
+24/11 con el PR #30, para la v1.23. La #23 está cerrada.
 
-### El multijugador en red local (en la v1.18, 17/11)
+**El pase de batalla, decidido** (Adam, 19/11, comentario en la #16): bits
+que se ganan sobre todo con misiones diarias y semanales, un pase de la
+Temporada 1 de unos 30 niveles con un solo carril gratis, las skins S y S+
+exclusivas del pase, la tienda para las C, B y A, y otros premios (títulos,
+marcos de la placa, estelas, iconos y paquetes). Lo hace Alan (#16 y #34),
+empezando por el asset de la moneda.
+
+### El balance de los jefes (issue #27, publicado en la v1.22)
+
+Adam lo pidió el 18/11 tras jugar (bitácora,
+`bitacora/2026-11-18_adam_balance-jefes.md` y la del 19/11):
+- el rebote del Ping ya no vuelve al jefe, élite o ancla que acaba de
+  golpear (antes le pegaba hasta 6 veces por proyectil)
+- un 50 % más de horda en las invocaciones de los dos jefes
+- la jaula de Kernel Panic solo encierra al jugador
+- la embestida de Kernel Panic, más rápida y larga contra un jugador rápido
+- las anclas del escudo de NÚCLEO CERO, de 300 a 450 de vida
+
+Medido con el simulador solo con 2 partidas desde el minuto 10 y 2 desde el
+15 (se sigue ganando a NÚCLEO CERO; tarda unos 90 s en vez de 60). Falta
+jugarlo y la medida de 100 partidas (punto 7).
+
+### El multijugador en red local (publicado de la v1.18 a la v1.22)
 
 Plan, decisiones y lo hecho punto por punto en
 `documentacio/plan_multijugador.md`. Al cerrar el 13/11:
@@ -394,11 +422,14 @@ Plan, decisiones y lo hecho punto por punto en
   - el malware se adapta a una herramienta por jugador
   - la horda fluida en los clientes y el estado comprimido
   - la derrota animada en todos los ordenadores
+- **El 19/11, en la v1.22:** los élites y los jefes sin tirones en los
+  clientes (`movimiento_red.gd`, PR #32), y `contexto.md` al día con la
+  votación, la ulti y la jaula (PR #31).
+- **El 24/11:** los scripts de red largos, partidos (`adam/partir-red`,
+  PR #52 desde el 01/12, lo revisa Alan).
 - **Falta:**
-  - probarlo con dos ordenadores
-  - apuntar en `contexto.md` la votación (en red ya se puede pausar)
-  - partir los scripts de red que pasan de 200 líneas
-  - medir la vida con varios bots
+  - probarlo con dos ordenadores (#15)
+  - medir la vida de los enemigos con varios bots
 
 ### Adam y Alan, cada uno con su Claude Code (preparado el 05/11)
 
@@ -436,8 +467,7 @@ Falta:
 - la misión de hoy y el aviso de COLECCIÓN, cuando Alan tenga las misiones
   y el pase (issue #35)
 - probar la partida guardada en la nube con una cuenta de verdad
-- `adam/partir-red`: abrir su PR y arreglar el choque con el menú en
-  `sala_red.gd`
+- el PR #52 (`adam/partir-red`): que lo revise Alan y fusionarlo
 - partir `estilo_interfaz.gd`, que pasa de las 200 líneas
 
 Arreglado después de la v1.23 (rama `adam/arreglos-web-movil`, sin publicar
