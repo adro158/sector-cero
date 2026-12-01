@@ -5,8 +5,7 @@ sesión que `2026-12-01_adam_misiones-pausa.md` (en la rama
 `adam/misiones-pausa`, PR #51), donde van las horas: 2 h, 63 h acumuladas.
 Este fichero va aparte porque cada rama lleva el suyo.
 
-
-## Después: el PR de `adam/partir-red` (#52)
+## Qué se ha hecho
 
 Adam: «Sí, partir-red». La rama era del 24/11, de antes del menú nuevo y de
 la cartera. Al traer `main` hubo tres conflictos:
