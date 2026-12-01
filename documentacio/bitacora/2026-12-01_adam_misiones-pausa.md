@@ -84,9 +84,10 @@ documentación. La decisión de tocar `cartera.gd` con un PR aparte es de Adam.
 
 ## Estado al cerrar y siguiente paso
 
-- `adam/contrato-misiones` y `adam/misiones-pausa`: commits sin subir.
-- Al subir: el PR del contrato, para que lo revise Alan (es su fichero), y
-  el de la interfaz encima; se fusiona primero el contrato.
+- **PR #50** (`adam/contrato-misiones`, el contrato en `cartera.gd`): subido,
+  en verde y pedida la revisión a Alan (es su fichero; avisado en la #34).
+- **PR #51** (`adam/misiones-pausa`, la interfaz): subido y en verde, encima
+  del #50. Se fusiona primero el #50 y después este; cierra la #48.
 - Falta: en una partida continuada, los eliminados de antes de guardar no
   salen en el seguimiento hasta acabar. Y jugarlo a mano con el mando y en
   táctil.

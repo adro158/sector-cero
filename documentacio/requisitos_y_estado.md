@@ -454,8 +454,8 @@ semitransparente. Las dos cuentan la partida en curso: la cartera de Alan
 solo suma al acabar, así que da `Cartera.misiones_en_partida(parciales)`
 (contrato en `adam/contrato-misiones`, para que lo revise Alan) y la
 interfaz le pasa el tiempo y los eliminados (`seguimiento_misiones.gd`,
-`lista_misiones.gd`). Ramas `adam/contrato-misiones` y
-`adam/misiones-pausa`, sin publicar.
+`lista_misiones.gd`). PR #50 (el contrato, lo revisa Alan) y PR #51 (la
+interfaz, encima), en verde y sin fusionar; sin publicar.
 
 Falta: en una partida continuada, los eliminados de antes de guardar no se
 ven en el seguimiento hasta acabar (al final sí cuentan).
