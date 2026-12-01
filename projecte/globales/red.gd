@@ -24,6 +24,7 @@ signal error_de_red(texto: String)
 const CodigoSala := preload("res://globales/codigo_sala.gd")
 const ReglasSala := preload("res://globales/reglas_sala.gd")
 const AnfitrionRed := preload("res://globales/anfitrion_red.gd")
+const Premios := preload("res://globales/premios.gd")
 const PUERTO := 7777
 ## Lo más que puede ocupar un estado al descomprimirlo (uno con 600 enemigos
 ## cerca ronda los 10 KB).
@@ -85,7 +86,7 @@ func crear_sala(nombre: String) -> String:
 		return ""
 	multiplayer.multiplayer_peer = peer
 	_en_red = true
-	_jugadores = [{"id": 1, "nombre": nombre, "personaje": 0, "skins": _mis_skins()}]
+	_jugadores = [{"id": 1, "nombre": nombre, "personaje": 0, "skins": _mis_skins(), "perfil": _mi_perfil()}]
 	BusEventos.sala_cambiada.emit(_jugadores)
 	return CodigoSala.de_ip(CodigoSala.ip_local())
 
@@ -189,9 +190,10 @@ func _al_recibir(id: int, bytes: PackedByteArray) -> void:
 			BusEventos.suceso_recibido.emit(mensaje[1], mensaje[2])
 
 
-## Al conectar, el cliente se presenta con su nombre, su versión y sus skins.
+## Al conectar, el cliente se presenta con su nombre, su versión, sus skins y,
+## desde el 19/11, su perfil del pase (título, marco, estela...).
 func _al_entrar_en_la_sala() -> void:
-	mandar(["hola", _nombre, Version.ACTUAL, _mis_skins()], 1)
+	mandar(["hola", _nombre, Version.ACTUAL, _mis_skins(), _mi_perfil()], 1)
 
 
 ## Se ha ido un cliente: sale de la sala y su personaje queda libre.
@@ -214,5 +216,18 @@ func _al_perder_al_anfitrion() -> void:
 ## Las skins que ha elegido el jugador de este ordenador ({"Mago": 12}), para
 ## que los demás le vean con ellas (preparar_red.gd). Sin las texturas: todos
 ## tienen los mismos PNG, porque la sala solo deja entrar a la misma versión.
+## Solo las que se tienen (cartera.gd, desde la tienda del 19/11).
 func _mis_skins() -> Dictionary:
-	return GestorGuardado.opcion("skins").duplicate()
+	var cartera: Node = load("res://globales/cartera.gd").actual
+	var mias := {}
+	for nombre in GestorGuardado.opcion("skins"):
+		var numero := int(GestorGuardado.opcion("skins")[nombre])
+		if cartera == null or cartera.tiene_skin(nombre, numero):
+			mias[nombre] = numero
+	return mias
+
+
+## Lo que lleva puesto del pase el jugador de este ordenador (premios.gd):
+## título, marco, estela, icono y tema, solo lo que tiene.
+func _mi_perfil() -> Dictionary:
+	return Premios.perfil(load("res://globales/cartera.gd").actual)

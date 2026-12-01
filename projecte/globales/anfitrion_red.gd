@@ -11,13 +11,14 @@ extends RefCounted
 ## Sin class_name: se carga con preload.
 
 const ReglasSala := preload("res://globales/reglas_sala.gd")
+const Premios := preload("res://globales/premios.gd")
 
 
-## Un cliente se presenta con ["hola", nombre, versión, skins] (red.gd,
-## _al_entrar_en_la_sala): entra si tiene la misma versión y queda sitio, con
-## el primer personaje libre. Las skins, desde el 18/11: de otra versión no
-## llegan (se le rechaza igual por la versión), y solo valen las que tienen
-## sentido.
+## Un cliente se presenta con ["hola", nombre, versión, skins, perfil]
+## (red.gd, _al_entrar_en_la_sala): entra si tiene la misma versión y queda
+## sitio, con el primer personaje libre. Las skins (desde el 18/11) y el
+## perfil del pase (desde el 19/11, premios.gd): de otra versión no llegan
+## (se le rechaza igual por la versión), y solo vale lo que tiene sentido.
 static func saludar(red: Node, id: int, mensaje: Array) -> void:
 	var jugadores: Array = red.jugadores()
 	var motivo := "La partida ya ha empezado." if red.empezada() else ReglasSala.motivo_rechazo(jugadores, mensaje[2])
@@ -25,7 +26,9 @@ static func saludar(red: Node, id: int, mensaje: Array) -> void:
 		rechazar(red, id, motivo)
 		return
 	var skins := ReglasSala.skins_validas(mensaje[3] if mensaje.size() > 3 else {})
-	jugadores.append({"id": id, "nombre": mensaje[1], "personaje": ReglasSala.primer_personaje_libre(jugadores), "skins": skins})
+	var perfil := Premios.perfil_de_red(mensaje[4] if mensaje.size() > 4 else {})
+	jugadores.append({"id": id, "nombre": mensaje[1], "personaje": ReglasSala.primer_personaje_libre(jugadores),
+		"skins": skins, "perfil": perfil})
 	avisar_sala(red)
 
 

@@ -34,6 +34,8 @@ licencias. Este fichero recoge **todo** lo que usa el juego, sea propio o no.
 | Skins del Mago (11, de la categoría C a la S+) | Hechas con IA (Claude, con scripts de Python a partir de los sprites originales), por encargo de Alan | Ver más abajo |
 | Skins del Espadachín (11, de la categoría C a la S+) | Hechas con IA (Claude, con scripts de Python a partir de los sprites originales), por encargo de Alan | Ver más abajo |
 | Skins del Segador (11, de la categoría C a la S+) | Hechas con IA (Claude, con scripts de Python a partir de los sprites originales), por encargo de Alan | Ver más abajo |
+| La moneda «bits» (iconos de 16 y 32, giro y destello) | Hecha con IA (Claude, con scripts de Python píxel a píxel), por encargo de Alan | Ver más abajo |
+| La interfaz de skins (apertura del paquete, pase en pista y piezas de las pestañas) | Hecha con IA (Claude, con scripts de Python píxel a píxel), por encargo de Alan | Ver más abajo |
 | Sprites del jugador (3 personajes, también con el arma evolucionada) y del jefe | Hechos con IA (Gemini para la idea, Claude para las hojas de sprites) a partir de un ejemplo del profesor | Ver más abajo |
 | Música y efectos de sonido | Propios, sintetizados por código | Del proyecto |
 | Tipografía | Fuente monoespaciada del sistema (Consolas, Cascadia Mono, DejaVu Sans Mono o Liberation Mono) | No se distribuye con el juego |
@@ -285,6 +287,17 @@ scripts no forman parte del repositorio.
   misma paleta. Los dibujó Claude en el chat (claude.ai) con un script de
   Python (numpy y Pillow), y Adam los trajo en un zip
   (`lote_red_interfaz.zip`, rama `zips-lotes`).
+- **El menú principal nuevo** (`medios/interfaz/`, 24/11/2026): el botón
+  grande (5 estados), 17 iconos de 16x16, las tarjetas de JUGAR (normal,
+  encima y elegida), los iconos de las tres dificultades, la etiqueta de la
+  cuenta, la peana de los personajes, el cartel y su pico, el marco, la
+  pestaña y la insignia NUEVO de las novedades, el aviso con número, la
+  barra de la misión de hoy y el marco y la banda del título de todas las
+  ventanas (`ventana.png` y `ventana_titulo.png`). Casi todo en grises para
+  teñirlo; los iconos de dificultad, NUEVO y el aviso ya van de color. Los
+  dibujó Claude en el chat (claude.ai), con IA, con un script de Python
+  (numpy y Pillow), y Adam los trajo en un zip (`lote_menu.zip`, rama
+  `zips-lotes`).
 - **Icono del juego** (`medios/icono/`, 16/10/2026, de la misma forma): el
   encapuchado de los personajes, con los ojos brillando, delante de un cero
   tachado (Ø) de neón; por la túnica le bajan tres circuitos con los colores
@@ -324,6 +337,24 @@ scripts no forman parte del repositorio.
   del Segador, de la misma forma que las del Mago y el Espadachín, por
   encargo de Alan (`lote_skins_completo.zip`, que trae también las de los
   otros dos, iguales a las de sus lotes). Los scripts no se suben.
+- **La moneda «bits»** (`medios/sprites/bits/`, 23/11/2026): el icono de
+  16x16 y el de 32x32 (un chip de neón cian con una «b»), la moneda girando
+  (8 fotogramas de 16x16) y el destello al ganar bits (4 fotogramas de
+  24x24). Los hizo Claude en el chat (claude.ai), con IA, con scripts de
+  Python (numpy y Pillow) píxel a píxel, con la paleta de los iconos del
+  juego, por encargo de Alan (`lote_bits.zip`). Los scripts no se suben.
+- **La interfaz de skins** (`medios/sprites/cartera/`, 24/11/2026): 35 PNG
+  en tres carpetas. `paquete/`: el sobre de datos en reposo, la carga con su
+  capa de grietas, el estallido, los rayos, los cinco marcos de revelación
+  (C a S+), las chispas y las chapitas NUEVA y REPETIDA. `pase/`: las
+  casillas (normal, S, S+ y la del 30), el conector, los iconos de premio,
+  la cabecera de la temporada, la barra, el candado, el check y el destello
+  de nivel subido. `general/`: los iconos de las pestañas, las chapitas de
+  categoría, el marco de carta, el candado grande, el fondo de la ventana,
+  los iconos de misión, el sello de «hecha» y la medalla. Los hizo Claude en
+  el chat (claude.ai), con IA, con scripts de Python (numpy y Pillow) píxel a
+  píxel, con la paleta del juego, por encargo de Alan
+  (`lote_interfaz_skins.zip`). Los scripts no se suben.
 
 ### Sprites de los personajes y del jefe
 

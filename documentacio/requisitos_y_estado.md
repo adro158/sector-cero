@@ -97,21 +97,23 @@ Puesto al día el 24/11. Lo hecho está en la bitácora (desde el 05/11, un
 fichero por sesión en `bitacora/`); aquí solo queda lo que falta y lo
 necesario para hacerlo.
 
-**Publicado:** la última es la **v1.22** (23/11, la primera que publica
-Alan): las 33 skins con el botón SKINS, el balance de los jefes (#27) y los
-élites y los jefes sin tirones en red. Lo que trae cada versión, en
-`documentacio/novedades/`. Las anteriores, de la más nueva a la más vieja:
-- **v1.21** (18/11): arreglos de la red tras probarla con Alan (la ruleta
-  del compañero en grande, la ulti de cada personaje, la resistencia por
-  jugador, la horda fluida y el estado comprimido, la derrota animada).
-- **v1.20** (18/11): la interfaz de la red (nombres, flecha a los
-  compañeros, ficha del compañero, personaje en uso, votar para parar).
-- **v1.19** (17/11): entrar en la sala en los Linux de clase (la IP buena y
-  poder escribirla).
-- **v1.18** (17/11): **el multijugador en red local**, de 2 a 3 jugadores.
-- **v1.17** (13/11): el arreglo del cierre al cambiar opciones en la pausa,
-  el panel del equipo con sprites y la versión en el ranking.
-- La **v1.16** (06/11: la pantalla final con tarjetas
+**Publicado:** la última es la **v1.25** (27/11, de Alan: las misiones
+que se repetían al día siguiente empiezan de cero; #49). Antes, la **v1.24**
+(25/11, de Alan: la cartera, con
+los bits, las misiones, el pase, los logros, la tienda y el perfil, y la
+interfaz de skins; PR #40 a #46; novedades en
+`documentacio/novedades/v1.24.txt`). Antes, la **v1.23** (24/11, de Adam:
+el menú principal nuevo, dejar la partida a medias y el #30; novedades en
+`documentacio/novedades/v1.23.txt`). Antes, la **v1.22** (23/11, la primera
+que publica Alan: las 33 skins, 11 por personaje, con el botón SKINS del
+menú, y el balance de los jefes; novedades en
+`documentacio/novedades/v1.22.txt`). Entre
+medias, de la v1.18 a la v1.21, cada una con sus novedades en
+`documentacio/novedades/`. Antes, la **v1.17** (13/11: el arreglo del cierre al
+cambiar opciones en la pausa, el panel del equipo con sprites y la versión
+en el ranking; lleva también por dentro la parte de Adam del multijugador,
+que con un jugador no cambia nada; novedades en
+`documentacio/novedades/v1.17.txt`). Antes, la **v1.16** (06/11: la pantalla final con tarjetas
 y el recorrido de la partida, y el ranking por filas dibujadas; novedades en
 `documentacio/novedades/v1.16.txt`). Antes, la **v1.15** (05/11: las cuentas de jugador con
 Supabase, el ranking que se guarda solo con cuenta y las listas
@@ -282,6 +284,42 @@ herramienta con su resistencia (en rojo desde el 40 %). Decidido por Adam
 que el del 05/11) y del mismo tamaño con «Texto grande», como la barra del
 equipo y el F3. Fusionado y publicado en la v1.17; falta verlo jugando.
 
+### La cartera: bits, misiones, pase de batalla y tienda (Alan, 19 a 25/11, publicada en la v1.24)
+
+El plan de Adam del 19/11 (issue #16: misiones diarias y semanales, la
+moneda «bits» y el pase), con lo que eligió Alan (misiones de personaje,
+cambiar una al día, doble en red, logros, temas del CRT y una racha suave).
+Todo en `documentacio/plan_tienda.md`; bitácoras
+`2026-11-19_alan_cartera-contrato.md` y `2026-11-19_alan_cartera.md`. Cinco
+fases, cada una en su rama y su PR, que se fusionan en orden:
+1. `alan/cartera-contrato`: el plan y el esqueleto de `cartera.gd`.
+2. `alan/cartera-misiones`: los bits, las misiones, la racha, la pestaña
+   MISIONES y lo ganado en la pantalla final.
+3. `alan/cartera-pase`: el pase (30 niveles) y los logros, con sus pestañas.
+4. `alan/cartera-tienda`: la tienda, los paquetes y que solo se puedan poner
+   las skins que se tienen.
+5. `alan/cartera-premios`: el perfil (títulos, marcos, estelas, iconos y
+   temas), con la pestaña PERFIL, la placa en red y el tinte del CRT.
+
+6. `alan/bits` (23/11): la moneda (`lote_bits.zip`) girando en el contador
+   de la ventana SKINS y del menú, y sus iconos en la pantalla final, las
+   misiones, el pase y la tienda.
+7. `alan/interfaz-skins` (25/11): el lote de la interfaz de skins
+   (`lote_interfaz_skins.zip`). Trae:
+   - la animación al abrir un paquete (`apertura_paquete.gd` y
+     `carta_revelada.gd`);
+   - el pase como pista horizontal (`pista_pase.gd`), con el destello de
+     nivel subido;
+   - la tienda nueva;
+   - en las demás pestañas, marcos, chapitas, candados, iconos, el sello y
+     las medallas.
+
+   Bitácora: `2026-11-25_alan_interfaz-skins.md`.
+
+Probado en headless (37 comprobaciones de la cartera, el perfil en red con
+dos copias) y con capturas; el simulador, igual que siempre. Revisado por
+Adam en persona y publicado en la v1.24. Falta medir los números jugando.
+
 ### Las skins (Alan, 17 a 19/11, publicadas en la v1.22)
 
 Alan trajo las 11 skins del Mago (`lote_skins_mago.zip`, hechas con Claude
@@ -408,6 +446,34 @@ Subido y fusionado con la v1.15 (05/11). Con el sí de Adam, borrada
 `main` protegida: solo con PR y la comprobación en verde
 (`flujo_de_trabajo.md`). El 09/11 Alan creó su `CLAUDE.local.md` y rellenó
 su ficha con el ordenador del instituto (falta el de casa).
+
+### El menú principal nuevo (24/11, PR #37, en la v1.23)
+
+Con las piezas de `lote_menu.zip` y su maqueta
+(`bitacora/2026-11-24_adam_menu-nuevo.md`):
+- cuatro botones: **JUGAR** (el modo, la dificultad en tarjetas, las reglas
+  y EMPEZAR), **COLECCIÓN** (las skins de Alan), **PERFIL** (la cuenta, los
+  récords, las partidas y el ranking) y **OPCIONES** (con la pestaña Versión)
+- los personajes en sus peanas, con su cartel
+- la cuenta, SALIR y las novedades en las esquinas
+- el marco nuevo en todas las ventanas
+- **dejar la partida a medias**: GUARDAR Y SALIR en la pausa (solo con un
+  jugador) y CONTINUAR en JUGAR; en `user://` y, con cuenta, en Supabase
+  (tabla `partida_guardada`)
+
+Falta:
+- jugarlo a mano con el mando y en táctil
+- la misión de hoy y el aviso de COLECCIÓN, cuando Alan tenga las misiones
+  y el pase (issue #35)
+- probar la partida guardada en la nube con una cuenta de verdad
+- `adam/partir-red`: abrir su PR y arreglar el choque con el menú en
+  `sala_red.gd`
+- partir `estilo_interfaz.gd`, que pasa de las 200 líneas
+
+Arreglado después de la v1.23 (rama `adam/arreglos-web-movil`, sin publicar
+hasta la versión siguiente): la cuenta en la web, que no bajaba nada (gzip);
+las letras de las tarjetas en la web; la pantalla completa en la web, y en
+táctil elegir personaje tocando su retrato y un botón para ver el equipo.
 
 ### Para la entrega
 

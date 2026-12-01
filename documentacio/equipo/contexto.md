@@ -100,6 +100,7 @@ signal anclas_pendientes(personajes: Array)
 signal escudo_final(suceso: String)
 signal partida_terminada(estadisticas: Dictionary)
 signal juego_pausado(en_pausa: bool)
+signal guardar_partida_pedido
 signal dispositivo_cambiado(con_mando: bool)
 signal sesion_cambiada(nombre: String)
 # Multijugador en red (13/11, documentacio/plan_multijugador.md)
@@ -155,6 +156,13 @@ Detalles que la interfaz tiene que respetar:
   quien la pidió pulsa CONTINUAR. Si alguien dice que no, el menú sale pero
   el árbol sigue, y el jugador de ese ordenador se queda quieto mientras está
   abierto.
+- **Dejar la partida a medias** (desde el 24/11, solo con un jugador). El
+  menú de pausa emite `guardar_partida_pedido` (GUARDAR Y SALIR); la
+  jugabilidad guarda la partida (`escenas/jugabilidad/partida_guardada.gd`:
+  en `user://` y, con cuenta, en Supabase) y vuelve al menú, sin
+  `partida_terminada`. Desde JUGAR se continúa: empieza en ese minuto con el
+  nivel, las mejoras, el equipo y la resistencia que había. La horda vuelve a
+  salir y, si había un jefe, su combate empieza de nuevo.
 - **Fin de partida.** `partida_terminada` llega con el juego ya pausado. Claves
   del diccionario: `victoria` (bool), `tiempo` (float, en segundos), `nivel`
   (int), `eliminados` (int), `personaje` (String, el que llevaba al acabar;
@@ -220,6 +228,21 @@ campo `skins` de cada jugador, `{id, nombre, personaje, skins}`). Los
 retratos del HUD salen de `aspecto` en el estado del equipo
 (`equipo_cambiado`, `personaje_caido`): la skin de quien lleva cada uno.
 
+**La cartera** (`globales/cartera.gd`, desde el 19/11, de Alan; lo crea
+`Transicion`; plan y números en `documentacio/plan_tienda.md`): los bits, las
+misiones diarias y semanales, el pase de batalla, los logros y lo conseguido.
+Se guarda en `user://cartera.cfg`, aparte de las opciones. Escucha
+`partida_terminada` (y, durante la partida, otras señales del bus) para
+contar lo ganado; con `trucos`, no da nada. Sus avisos son señales del propio
+nodo (`bits_cambiados`, `mision_completada`, `pase_cambiado`,
+`premio_conseguido`), no del bus: solo las escuchan las pantallas de Alan. La
+pantalla final lee `Cartera.actual.ultima_ganancia()`. El simulador la aparta
+del bus (`_apartar_cartera`), como a la cuenta. Lo que se lleva puesto del pase
+(título, marco, estela, icono y tema) va en la opción `"perfil"` de
+`GestorGuardado`, y `Premios.perfil(cartera)` lo da solo si se tiene; en red
+viaja en el saludo de la sala (el campo `perfil` de cada jugador) y
+`CambioPersonaje.poner_perfil` le pone su estela a cada uno.
+
 Autoloads registrados: `Actualizador` (tiene que ser el primero: carga la
 actualización descargada antes que nada), `BusEventos`, `GestorGuardado`,
 `GestorAudio`, `Transicion` (fundido entre escenas; al arrancar pone también el
@@ -238,6 +261,8 @@ icono de la ventana) y `EfectoCRT` (filtro de pantalla).
 - `elites` — los élites, ocultos hasta que el director los activa.
 - `zonas_hielo` — el nodo que lleva las zonas de hielo del jefe final (las
   crea al caer sus cristales).
+- `barra_equipo` — la barra del equipo del HUD. La usa el control táctil
+  para saber qué retrato se ha tocado (`paso_tocado`), desde el 24/11.
 - `jaula_jefe` — la jaula del pisotón del jefe del minuto 10. La usa el jefe
   para pisar. Mientras está cerrada solo el jugador no cruza su muro; el jefe
   y la horda sí, desde el balance de la #27 (PR #29).
