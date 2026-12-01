@@ -1,8 +1,8 @@
 # 27/11/2026 — Alan — Las misiones diarias que no se renovaban
 
 **Participantes:** Alan (con Claude Code), en el instituto (VM con Windows
-10). **Duración:** por apuntar (se pregunta al cerrar). **Horas
-acumuladas:** las 14 de `2026-11-25_alan_interfaz-skins.md` más las de hoy.
+10). **Duración:** 3 h (las dijo Alan el 01/12). **Horas acumuladas:** 17 h: las
+14 de `2026-11-25_alan_interfaz-skins.md` más estas 3.
 
 ## Qué se ha hecho
 
