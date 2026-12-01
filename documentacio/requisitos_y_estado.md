@@ -165,8 +165,9 @@ En orden (24/11):
    (misiones diarias y semanales, la moneda «bits», el pase de la
    Temporada 1 con 30 niveles y la tienda). Sin empezar. Lo que tiene que
    hacer Alan al volver, en la issue #34.
-4. **El PR de `adam/partir-red`** (24/11): `partida_red.gd`, `sala_red.gd` y
-   `red.gd` partidos (de 260, 246 y 255 líneas a 199, ~190 y 218). Lo revisa
+4. **El PR #52 de `adam/partir-red`** (24/11, abierto el 01/12):
+   `partida_red.gd`, `sala_red.gd` y `red.gd` partidos (de 260, 246 y 255
+   líneas a 199, 203 y 233, con el perfil del pase de Alan dentro). Lo revisa
    Alan.
 5. **Los scripts largos de la partida**, para la defensa: `gestor_enemigos.gd`
    (507), `jefe.gd` (489), `cambio_personaje.gd` (477), `jefe_final.gd`
@@ -425,7 +426,7 @@ Plan, decisiones y lo hecho punto por punto en
   clientes (`movimiento_red.gd`, PR #32), y `contexto.md` al día con la
   votación, la ulti y la jaula (PR #31).
 - **El 24/11:** los scripts de red largos, partidos (`adam/partir-red`,
-  pendiente de PR).
+  PR #52 desde el 01/12, lo revisa Alan).
 - **Falta:**
   - probarlo con dos ordenadores (#15)
   - medir la vida de los enemigos con varios bots
@@ -466,8 +467,7 @@ Falta:
 - la misión de hoy y el aviso de COLECCIÓN, cuando Alan tenga las misiones
   y el pase (issue #35)
 - probar la partida guardada en la nube con una cuenta de verdad
-- `adam/partir-red`: abrir su PR y arreglar el choque con el menú en
-  `sala_red.gd`
+- el PR #52 (`adam/partir-red`): que lo revise Alan y fusionarlo
 - partir `estilo_interfaz.gd`, que pasa de las 200 líneas
 
 Arreglado después de la v1.23 (rama `adam/arreglos-web-movil`, sin publicar
