@@ -97,7 +97,9 @@ Puesto al día el 27/10, al cerrar la sesión 18 (36 h de 60), y el 29/10, al
 cerrar la sesión 19 (38 h de 60; las horas de la nube, sin apuntar). Lo hecho está en la bitácora, en la sesión
 que se indica; aquí solo queda lo que falta y lo necesario para hacerlo.
 
-**Publicado:** la última es la **v1.24** (25/11, de Alan: la cartera, con
+**Publicado:** la última es la **v1.25** (27/11, de Alan: el arreglo de las
+misiones diarias que se repetían al día siguiente y salían ya hechas, PR #49;
+novedades en `documentacio/novedades/v1.25.txt`). Antes, la **v1.24** (25/11, de Alan: la cartera, con
 los bits, las misiones, el pase, los logros, la tienda y el perfil, y la
 interfaz de skins; PR #40 a #46; novedades en
 `documentacio/novedades/v1.24.txt`). Antes, la **v1.23** (24/11, de Adam:
