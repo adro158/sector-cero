@@ -42,4 +42,5 @@ la defensa cada fichero se tiene que poder explicar.
 
 ## Estado al cerrar y siguiente paso
 
-Commit en `adam/partir-estilo`, sin subir. Siguiente: su PR.
+PR #54 (`adam/partir-estilo`), subido. Siguiente: que lo revise Alan y
+fusionarlo.
