@@ -1,7 +1,8 @@
 extends Control
 
-## El apartado de skins (de Alan, 18/11): la ventana que abre el botón SKINS
-## del menú, o pulsar un personaje. Arriba, los bits que se tienen; debajo, las
+## El apartado de skins (de Alan, 18/11): la ventana que abre COLECCIÓN en el
+## menú (antes, el botón SKINS), o pulsar un personaje. Desde el 01/12, con la
+## banda «COLECCIÓN» del marco nuevo (#35). Arriba, los bits que se tienen; debajo, las
 ## pestañas: ARMARIO (armario.gd, la skin de cada personaje), PERFIL
 ## (pestana_perfil.gd: título, marco, estela, icono y tema), MISIONES
 ## (pestana_misiones.gd), PASE (pestana_pase.gd), LOGROS (pestana_logros.gd) y
@@ -22,6 +23,8 @@ const PestanaPerfil := preload("res://escenas/skins/pestana_perfil.gd")
 const PESTANAS := ["ARMARIO", "PERFIL", "MISIONES", "PASE", "LOGROS", "TIENDA"]
 const ContadorBits := preload("res://escenas/skins/contador_bits.gd")
 const Piezas := preload("res://escenas/skins/piezas_cartera.gd")
+## Las piezas del menú nuevo (de Adam): el icono de COLECCIÓN para la banda.
+const PiezasMenu := preload("res://escenas/menu_principal/piezas_menu.gd")
 
 var _armario: VBoxContainer
 ## El contenido de cada pestaña que ya existe, por su nombre.
@@ -35,10 +38,12 @@ func _ready() -> void:
 	var caja := VBoxContainer.new()
 	caja.add_theme_constant_override("separation", 14)
 	var cabecera := HBoxContainer.new()
-	var titulo := EstiloInterfaz.etiqueta("SKINS", 36, EstiloInterfaz.NEON)
-	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cabecera.add_child(titulo)
-	# Los bits que se tienen: la moneda girando y el número (contador_bits.gd).
+	# El título va en la banda del marco (abajo, ventana_centrada). Aquí, a la
+	# derecha, los bits que se tienen: la moneda girando y el número
+	# (contador_bits.gd).
+	var hueco := Control.new()
+	hueco.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cabecera.add_child(hueco)
 	cabecera.add_child(ContadorBits.new())
 	caja.add_child(cabecera)
 
@@ -73,7 +78,7 @@ func _ready() -> void:
 	con_fondo.add_child(caja)
 	var exterior := VBoxContainer.new()
 	exterior.add_child(con_fondo)
-	add_child(EstiloInterfaz.ventana_centrada(exterior))
+	add_child(EstiloInterfaz.ventana_centrada(exterior, EstiloInterfaz.NEON, "COLECCIÓN", PiezasMenu.icono(PiezasMenu.Icono.COLECCION)))
 	visible = false
 
 
