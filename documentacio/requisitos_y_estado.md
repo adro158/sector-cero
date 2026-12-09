@@ -444,10 +444,25 @@ Falta:
   188 líneas, con el tema en `tema_interfaz.gd` y las ventanas en
   `ventana_interfaz.gd`; se usan igual que antes. PR #54
 
-Arreglado después de la v1.23 (rama `adam/arreglos-web-movil`, sin publicar
-hasta la versión siguiente): la cuenta en la web, que no bajaba nada (gzip);
-las letras de las tarjetas en la web; la pantalla completa en la web, y en
-táctil elegir personaje tocando su retrato y un botón para ver el equipo.
+Arreglado después de la v1.23 (PR #39, en `main` desde el 01/12; no fue en
+la v1.24 ni en la v1.25 y sale en la siguiente): la cuenta en la web, que no
+bajaba nada (gzip); las letras de las tarjetas en la web; la pantalla
+completa en la web, y en táctil elegir personaje tocando su retrato y un
+botón para ver el equipo.
+
+### Las misiones en la pausa y en el HUD (01/12, issue #48)
+
+En la pausa, al lado de los botones, las 6 misiones con su progreso; en la
+partida, arriba a la derecha, las que faltan (3 como mucho), con fondo
+semitransparente. Las dos cuentan la partida en curso: la cartera de Alan
+solo suma al acabar, así que da `Cartera.misiones_en_partida(parciales)`
+(contrato en `adam/contrato-misiones`, para que lo revise Alan) y la
+interfaz le pasa el tiempo y los eliminados (`seguimiento_misiones.gd`,
+`lista_misiones.gd`). PR #50 (el contrato, lo revisa Alan) y PR #51 (la
+interfaz, encima), en verde y sin fusionar; sin publicar.
+
+Falta: en una partida continuada, los eliminados de antes de guardar no se
+ven en el seguimiento hasta acabar (al final sí cuentan).
 
 ### Para la entrega
 

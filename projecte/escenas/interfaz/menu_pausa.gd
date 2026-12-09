@@ -8,6 +8,11 @@ extends Control
 
 const MENU_PRINCIPAL := "res://escenas/menu_principal/menu_principal.tscn"
 const Red := preload("res://globales/red.gd")
+const ListaMisiones := preload("res://escenas/interfaz/lista_misiones.gd")
+
+## El seguimiento de las misiones del HUD (seguimiento_misiones.gd): lo pone
+## hud.gd. Al abrir la pausa se le piden, para enseñar lo mismo que él.
+var misiones: Control
 
 var _en_pausa := false
 var _terminada := false
@@ -18,6 +23,9 @@ var _reglas: PanelReglas
 ## La pregunta de si se abandona la partida, y su botón NO.
 var _confirmar: ColorRect
 var _no: Button
+## Las misiones, a la derecha de los botones (#48).
+var _columna_misiones: VBoxContainer
+var _lista_misiones: VBoxContainer
 
 
 func _ready() -> void:
@@ -47,7 +55,18 @@ func _ready() -> void:
 	var boton_menu := EstiloInterfaz.boton("MENÚ PRINCIPAL", _preguntar_si_salir)
 	caja.add_child(boton_menu)
 
-	_ventana = EstiloInterfaz.ventana_centrada(caja)
+	# Las misiones al lado de los botones (#48), con lo que lleva la partida.
+	_columna_misiones = VBoxContainer.new()
+	_columna_misiones.add_child(EstiloInterfaz.etiqueta("MISIONES", 22, EstiloInterfaz.NEON))
+	_lista_misiones = ListaMisiones.new()
+	_columna_misiones.add_child(_lista_misiones)
+	var lado := HBoxContainer.new()
+	lado.add_theme_constant_override("separation", 40)
+	lado.add_child(caja)
+	lado.add_child(_columna_misiones)
+	var exterior := VBoxContainer.new()
+	exterior.add_child(lado)
+	_ventana = EstiloInterfaz.ventana_centrada(exterior)
 	_ventana.visible = false
 	add_child(_ventana)
 
@@ -119,6 +138,9 @@ func _alternar_pausa() -> void:
 	_en_pausa = not _en_pausa
 	_ventana.visible = _en_pausa
 	if _en_pausa:
+		var lista: Array = misiones.misiones() if misiones != null else []
+		_lista_misiones.poner(lista)
+		_columna_misiones.visible = not lista.is_empty()
 		_continuar.grab_focus()
 	BusEventos.juego_pausado.emit(_en_pausa)
 
