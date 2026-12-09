@@ -440,7 +440,9 @@ Falta:
 - probar la partida guardada en la nube con una cuenta de verdad
 - `adam/partir-red`: abrir su PR y arreglar el choque con el menú en
   `sala_red.gd`
-- partir `estilo_interfaz.gd`, que pasa de las 200 líneas
+- `estilo_interfaz.gd` partido (01/12, rama `adam/partir-estilo`): de 328 a
+  188 líneas, con el tema en `tema_interfaz.gd` y las ventanas en
+  `ventana_interfaz.gd`; se usan igual que antes. PR #54
 
 Arreglado después de la v1.23 (rama `adam/arreglos-web-movil`, sin publicar
 hasta la versión siguiente): la cuenta en la web, que no bajaba nada (gzip);
