@@ -22,6 +22,11 @@ signal pase_cambiado(nivel: int, puntos: int, necesarios: int)
 ## Se ha conseguido algo: {tipo, ..., nombre}. tipo: "skin", "titulo",
 ## "marco", "estela", "tema", "paquete" o "bits".
 signal premio_conseguido(premio: Dictionary)
+## Se ha guardado: para subirla a la cuenta (cartera_cuenta.gd, de Adam, 09/12).
+signal guardada
+## Ha llegado de la cuenta y ha sustituido a la de aquí (poner_texto): lo que
+## la enseña se pone al día.
+signal cargada
 
 const Misiones := preload("res://globales/misiones.gd")
 const ContadorPartida := preload("res://globales/contador_partida.gd")
@@ -144,6 +149,27 @@ func misiones_en_partida(parciales: Dictionary) -> Array:
 	return lista
 
 
+## Toda la cartera como texto (el de su ConfigFile), para guardarla en la
+## cuenta (cartera_cuenta.gd, de Adam, 09/12): así es la misma en cualquier
+## ordenador y en la web.
+func texto() -> String:
+	return _fichero.encode_to_text()
+
+
+## La cartera que llega de la cuenta, en lugar de la de aquí: se guarda aquí
+## sin avisar con guardada (no hace falta volver a subirla). Devuelve si se ha
+## podido leer.
+func poner_texto(texto: String) -> bool:
+	var nueva := ConfigFile.new()
+	if nueva.parse(texto) != OK:
+		return false
+	_fichero = nueva
+	_fichero.save(_ruta)
+	bits_cambiados.emit(bits())
+	cargada.emit()
+	return true
+
+
 ## Si hoy aún se puede cambiar una misión diaria.
 func puede_cambiar() -> bool:
 	return _fichero.get_value("misiones", "cambio_usado", "") != hoy()
@@ -224,3 +250,4 @@ func _sumar_bits(cantidad: int) -> void:
 func _guardar() -> void:
 	_fichero.set_value("formato", "version", FORMATO)
 	_fichero.save(_ruta)
+	guardada.emit()
