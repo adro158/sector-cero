@@ -6,7 +6,9 @@ extends Control
 ##   la dificultad y las reglas), COLECCIÓN (las skins, de Alan), PERFIL
 ##   (panel_perfil.gd: la cuenta, los récords, las partidas y el ranking) y
 ##   OPCIONES (con la pestaña de la versión)
-## - en medio, el logo y los personajes en sus peanas (personajes_menu.gd)
+## - en medio, el logo y los personajes en sus peanas (personajes_menu.gd),
+##   con la misión de hoy debajo (mision_de_hoy.gd); sobre COLECCIÓN, el aviso
+##   de lo que hay sin ver (aviso_coleccion.gd)
 ## - en las esquinas, la cuenta, SALIR y las novedades (tarjeta_novedades.gd)
 ## Enter abre JUGAR y Esc sale. Cada ventana es su script; aquí se crean y se
 ## conectan.
@@ -24,6 +26,8 @@ const VentanaJugar := preload("res://escenas/menu_principal/ventana_jugar.gd")
 const PanelPerfil := preload("res://escenas/menu_principal/panel_perfil.gd")
 const TarjetaNovedades := preload("res://escenas/menu_principal/tarjeta_novedades.gd")
 const Piezas := preload("res://escenas/menu_principal/piezas_menu.gd")
+const MisionDeHoy := preload("res://escenas/menu_principal/mision_de_hoy.gd")
+const AvisoColeccion := preload("res://escenas/menu_principal/aviso_coleccion.gd")
 ## Lo que se separan de los bordes las cosas de las esquinas.
 const BORDE := 24.0
 
@@ -86,6 +90,10 @@ func _crear_centro() -> Dictionary:
 	var personajes := PersonajesMenu.new()
 	personajes.position = Vector2(-194.0, -84.0)
 	centro.add_child(personajes)
+	# Debajo, la misión de hoy (de la cartera de Alan, #35).
+	var mision := MisionDeHoy.new()
+	mision.position = Vector2(-204.0, 110.0)
+	centro.add_child(mision)
 	var columna := VBoxContainer.new()
 	columna.add_theme_constant_override("separation", 14)
 	columna.position = Vector2(-592.0, -124.0)
@@ -99,6 +107,8 @@ func _crear_centro() -> Dictionary:
 	}
 	for boton in botones.values():
 		columna.add_child(boton)
+	# Lo que hay sin ver en la cartera, sobre COLECCIÓN (#35).
+	botones.coleccion.add_child(AvisoColeccion.new())
 	# Al pulsar un personaje se abre el armario en él (las skins, de Alan).
 	personajes.elegido.connect(func(indice): _skins.abrir(indice))
 	return botones

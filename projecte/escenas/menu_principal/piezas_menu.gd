@@ -27,6 +27,12 @@ const NOVEDADES := preload("res://medios/interfaz/novedades_marco.png")
 const NOVEDADES_PESTANA := preload("res://medios/interfaz/novedades_pestana.png")
 ## Ya va de color: encendida y al revés, para que parpadee (2 de 32x12).
 const NUEVO := preload("res://medios/interfaz/novedades_nuevo.png")
+## La barra de la misión de hoy (96x8, se dibujan a x2): el marco con marcas y
+## el relleno, que se recorta a lo que vaya.
+const MISION_MARCO := preload("res://medios/interfaz/mision_barra.png")
+const MISION_RELLENO := preload("res://medios/interfaz/mision_barra_relleno.png")
+## Ya va de color: el aviso con número, normal y latiendo (2 de 14x14).
+const AVISO := preload("res://medios/interfaz/aviso_numero.png")
 ## JUGAR y EMPEZAR van en verde; los demás botones, apagados y en cian encima.
 const VERDE_CLARO := Color(0.6, 1.0, 0.8)
 

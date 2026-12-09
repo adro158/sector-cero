@@ -141,6 +141,9 @@ teclas al tocar el teclado o el ratón.
   personaje, sale su cartel con su herramienta y su ulti. Arriba a la
   derecha, tu cuenta; abajo, SALIR y las novedades de la versión (con NUEVO
   hasta que las ves o juegas). Enter abre JUGAR y Esc sale.
+  Debajo de los personajes, la misión de hoy con su barra (en verde cuando
+  está hecha), y sobre COLECCIÓN, un número rojo con lo que tienes sin ver:
+  niveles del pase subidos y misiones hechas. Baja al abrir PASE y MISIONES.
   - **JUGAR:** SOLO o EN RED (lleva a la sala), la dificultad, «¿Cómo se
     juega?» (las reglas: qué hace cada personaje, mejora y enemigo, y cada
     ataque de los jefes) y EMPEZAR. Enter empieza.
