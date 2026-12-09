@@ -97,7 +97,9 @@ Puesto al día el 27/10, al cerrar la sesión 18 (36 h de 60), y el 29/10, al
 cerrar la sesión 19 (38 h de 60; las horas de la nube, sin apuntar). Lo hecho está en la bitácora, en la sesión
 que se indica; aquí solo queda lo que falta y lo necesario para hacerlo.
 
-**Publicado:** la última es la **v1.24** (25/11, de Alan: la cartera, con
+**Publicado:** la última es la **v1.25** (27/11, de Alan: el arreglo de las
+misiones diarias que se repetían al día siguiente y salían ya hechas, PR #49;
+novedades en `documentacio/novedades/v1.25.txt`). Antes, la **v1.24** (25/11, de Alan: la cartera, con
 los bits, las misiones, el pase, los logros, la tienda y el perfil, y la
 interfaz de skins; PR #40 a #46; novedades en
 `documentacio/novedades/v1.24.txt`). Antes, la **v1.23** (24/11, de Adam:
@@ -438,7 +440,9 @@ Falta:
 - probar la partida guardada en la nube con una cuenta de verdad
 - `adam/partir-red`: abrir su PR y arreglar el choque con el menú en
   `sala_red.gd`
-- partir `estilo_interfaz.gd`, que pasa de las 200 líneas
+- `estilo_interfaz.gd` partido (01/12, rama `adam/partir-estilo`): de 328 a
+  188 líneas, con el tema en `tema_interfaz.gd` y las ventanas en
+  `ventana_interfaz.gd`; se usan igual que antes. PR #54
 
 Arreglado después de la v1.23 (PR #39, en `main` desde el 01/12; no fue en
 la v1.24 ni en la v1.25 y sale en la siguiente): la cuenta en la web, que no

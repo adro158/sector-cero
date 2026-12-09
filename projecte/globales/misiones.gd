@@ -139,6 +139,10 @@ static func _olvidar(fichero: ConfigFile, de_tipo: String) -> void:
 	fichero.set_value("misiones", "progreso", progreso)
 	var hechas: Array = fichero.get_value("misiones", "hechas", [])
 	fichero.set_value("misiones", "hechas", hechas.filter(func(id): return tipo(id) != de_tipo))
+	# Y las vistas (avisos_cartera.gd): una misión que se repite y se vuelve a
+	# hacer tiene que volver a avisar.
+	var vistas: Array = fichero.get_value("misiones", "vistas", [])
+	fichero.set_value("misiones", "vistas", vistas.filter(func(id): return tipo(id) != de_tipo))
 
 
 static func de_ahora(fichero: ConfigFile) -> Array:
