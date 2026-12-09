@@ -239,7 +239,10 @@ nodo (`bits_cambiados`, `mision_completada`, `pase_cambiado`,
 pantalla final lee `Cartera.actual.ultima_ganancia()`. El menú (#35) lee de
 `globales/avisos_cartera.gd` la misión de hoy (`mision_de_hoy(cartera)`:
 {texto, progreso, objetivo, hecha}) y el número del aviso sobre COLECCIÓN
-(`numero(cartera)`: niveles del pase y misiones hechas sin ver). La pausa y
+(`numero(cartera)`: niveles del pase y misiones hechas sin ver). Con
+cuenta, la cartera se guarda también en Supabase (`cartera_cuenta.gd`, de
+Adam, 09/12): la cartera avisa con `guardada` y da `texto()`, y la que
+llega de la cuenta se pone con `poner_texto()`, que avisa con `cargada`. La pausa y
 el HUD (de Adam, #48) leen `Cartera.actual.misiones_en_partida(parciales)`:
 las misiones contando la partida en curso (`parciales`: `tiempo` y
 `eliminados` de ahora), solo para enseñarlas. El simulador la aparta del bus
