@@ -166,10 +166,14 @@ empezaremos con» el vídeo y la presentación.
    la partida guardada en la nube con una cuenta, los dos jefes con el
    balance de la #27 y la red con dos ordenadores (#15, con Alan).
 2. **Medir el equilibrio** con 100 partidas por dificultad (punto 7).
-3. **Los scripts largos de la partida**, para la defensa (Adam decide si se
-   hacen antes del vídeo): `gestor_enemigos.gd` (507), `cambio_personaje.gd`
-   (504), `jefe.gd` (489), `jefe_final.gd` (385)... De uno en uno, con el
-   simulador. Ya partidos: la red (#52, 01/12) y `estilo_interfaz.gd` (#54).
+3. **Los scripts largos de la partida:** el 09/12 Adam eligió «solo lo
+   fácil». De `gestor_enemigos.gd` (507 → 452) salen la red de los clientes
+   (`horda_red.gd`) y la preparación del MultiMesh (`multimesh_horda.gd`).
+   `cambio_personaje.gd` (504), `jefe.gd` (489) y `jefe_final.gd` (385) se
+   quedan: cada función toca a la vez su estado, su vida y su dibujo, y
+   sacarlas obligaría a pasar media clase como parámetro. Se explican por
+   secciones en la defensa. Ya partidos antes: la red (#52) y
+   `estilo_interfaz.gd` (#54).
 4. **Al final:** lo de «Para la entrega» (el vídeo y la presentación).
 
 **Cosas sueltas de antes que siguen pendientes:**
