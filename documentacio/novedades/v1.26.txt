@@ -1,2 +1,4 @@
+- Misiones a la vista: en la pausa (Esc) salen todas con su progreso, y mientras juegas, las que te faltan arriba a la derecha.
+- En el menú, la misión de hoy debajo de los personajes, y un aviso sobre COLECCIÓN con lo que tienes sin ver del pase y las misiones.
 - Arreglado: en la web, la cuenta baja tus skins, tus partidas y tu partida a medias.
 - En el móvil: toca un retrato de la barra para cambiar a ese personaje, y hay un botón para ver el equipo.

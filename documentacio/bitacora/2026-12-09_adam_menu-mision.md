@@ -51,8 +51,33 @@ toca. Más simple que conectar el cierre de la ventana de Alan.
   (`capturas_menu/m3_menu_mision.png` y `m4_menu_sin_aviso.png`, sin
   commitear). Las carteras que crearon las pruebas, borradas.
 
+## Después: todo a `main` y la v1.26
+
+Adam: «Sigue sigue, acaba con todo porque ya tenemos que empezar con el
+video y la presentacion» y «Quiero primero tener ya el juego acabado y
+despues empezaremos con eso». Preguntado cómo, eligió **«Fusiono yo y
+publico»**: los PR de Adam llevaban una semana sin la revisión de Alan, y el
+#50 toca su `cartera.gd` (en su bitácora del 01/12 decía que lo aprobaría).
+Se le deja apuntado en la #34 para que los mire después.
+
+En orden, cada uno con `main` traído, validado y en verde antes de fusionar:
+1. **#54** (`estilo_interfaz.gd` partido): entraba limpio.
+2. **#50** (el contrato de las misiones): choque en `contexto.md` con las
+   líneas de Alan del #55; se juntan las dos. Probado otra vez con la
+   cartera de Alan dentro.
+3. **#51** (las misiones en la pausa y el HUD): sin choques.
+4. **#52** (la red partida): choque en el estado (líneas ya hechas); probado
+   otra vez con dos copias (el compañero se mueve 721 px, 140 estados).
+5. **#56** (la misión de hoy): choque en el estado. En este PR van también
+   las novedades de la v1.26 (las dos líneas del #39 que puso Alan, más las
+   misiones y la misión de hoy) y el estado repasado.
+
+Después, la etiqueta **v1.26** desde `main` (`/publicar`).
+
 ## Estado al cerrar y siguiente paso
 
-- `adam/menu-mision`: commit; su PR, al subirla.
-- Pendiente: que Alan revise #50, #51, #52 y #54, y resolver sus choques de
-  documentación con `main`; la v1.26, cuando entren; la #15 en clase.
+- Todo en `main` y la v1.26 publicada (se comprueba la Action y los 7
+  ficheros).
+- Siguiente: probar la v1.26 jugando (en casa y en el móvil) y decidir si
+  se parten los scripts largos de la partida antes del vídeo; después, el
+  vídeo y la presentación.
