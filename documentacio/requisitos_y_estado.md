@@ -97,7 +97,11 @@ Puesto al día el 24/11. Lo hecho está en la bitácora (desde el 05/11, un
 fichero por sesión en `bitacora/`); aquí solo queda lo que falta y lo
 necesario para hacerlo.
 
-**Publicado:** la última es la **v1.25** (27/11, de Alan: el arreglo de las
+**Publicado:** la última es la **v1.26** (09/12, de Adam: las misiones en la
+pausa y en el HUD, la misión de hoy y el aviso de COLECCIÓN en el menú, la
+banda COLECCIÓN de Alan y los arreglos de la web y el móvil; PR #39, #50 a
+#52, #54 a #56; novedades en `documentacio/novedades/v1.26.txt`). Antes, la
+**v1.25** (27/11, de Alan: el arreglo de las
 misiones diarias que se repetían al día siguiente y salían ya hechas, PR #49;
 novedades en `documentacio/novedades/v1.25.txt`). Antes, la **v1.24** (25/11, de Alan: la cartera, con
 los bits, las misiones, el pase, los logros, la tienda y el perfil, y la
@@ -155,24 +159,18 @@ Falta medirlo (punto 7), mejor en casa, que es más rápido.
 
 ### Siguiente
 
-En orden (24/11):
-1. **Jugar la v1.22:** los dos jefes con el balance nuevo (solo lo ha
-   medido el simulador, con 2 partidas desde el minuto 10 y 2 desde el 15) y
-   en red con dos ordenadores (issue #15).
+En orden (09/12). Adam: «Quiero primero tener ya el juego acabado y después
+empezaremos con» el vídeo y la presentación.
+1. **Probar jugando la v1.26** (Adam, en casa y en el móvil): la cuenta en
+   la web y la pantalla completa en el móvil, el menú con mando y en táctil,
+   la partida guardada en la nube con una cuenta, los dos jefes con el
+   balance de la #27 y la red con dos ordenadores (#15, con Alan).
 2. **Medir el equilibrio** con 100 partidas por dificultad (punto 7).
-3. **Las misiones, los bits y el pase de batalla** (Alan, issue #16): el
-   diseño, decidido y aprobado por Adam el 19/11 en un comentario de la #16
-   (misiones diarias y semanales, la moneda «bits», el pase de la
-   Temporada 1 con 30 niveles y la tienda). Sin empezar. Lo que tiene que
-   hacer Alan al volver, en la issue #34.
-4. **El PR #52 de `adam/partir-red`** (24/11, abierto el 01/12):
-   `partida_red.gd`, `sala_red.gd` y `red.gd` partidos (de 260, 246 y 255
-   líneas a 199, 203 y 233, con el perfil del pase de Alan dentro). Lo revisa
-   Alan.
-5. **Los scripts largos de la partida**, para la defensa: `gestor_enemigos.gd`
-   (507), `jefe.gd` (489), `cambio_personaje.gd` (477), `jefe_final.gd`
-   (385)... De uno en uno, con el simulador.
-6. **Al final:** lo de «Para la entrega».
+3. **Los scripts largos de la partida**, para la defensa (Adam decide si se
+   hacen antes del vídeo): `gestor_enemigos.gd` (507), `cambio_personaje.gd`
+   (504), `jefe.gd` (489), `jefe_final.gd` (385)... De uno en uno, con el
+   simulador. Ya partidos: la red (#52, 01/12) y `estilo_interfaz.gd` (#54).
+4. **Al final:** lo de «Para la entrega» (el vídeo y la presentación).
 
 **Cosas sueltas de antes que siguen pendientes:**
 - **El panel técnico (F3) con sprites:** publicado (v1.13 y v1.14). Falta
@@ -464,15 +462,17 @@ Con las piezas de `lote_menu.zip` y su maqueta
 
 Falta:
 - jugarlo a mano con el mando y en táctil
-- la misión de hoy y el aviso de COLECCIÓN, cuando Alan tenga las misiones
-  y el pase (issue #35)
 - probar la partida guardada en la nube con una cuenta de verdad
 
-Arreglado después de la v1.23 (PR #39, en `main` desde el 01/12; no fue en
-la v1.24 ni en la v1.25 y sale en la siguiente): la cuenta en la web, que no
-bajaba nada (gzip); las letras de las tarjetas en la web; la pantalla
-completa en la web, y en táctil elegir personaje tocando su retrato y un
-botón para ver el equipo.
+**La misión de hoy y el aviso de COLECCIÓN** (09/12, issue #35, PR #56, en
+la v1.26): debajo de los personajes, la misión del día con la barra del
+lote; sobre COLECCIÓN, el número de lo que hay sin ver (pase y misiones). Lo
+da la cartera de Alan (`avisos_cartera.gd`, PR #55).
+
+Arreglado después de la v1.23 (PR #39; no fue en la v1.24 ni en la v1.25 y
+salió en la v1.26): la cuenta en la web, que no bajaba nada (gzip); las
+letras de las tarjetas en la web; la pantalla completa en la web, y en
+táctil elegir personaje tocando su retrato y un botón para ver el equipo.
 
 ### Las misiones en la pausa y en el HUD (01/12, issue #48)
 
@@ -480,10 +480,10 @@ En la pausa, al lado de los botones, las 6 misiones con su progreso; en la
 partida, arriba a la derecha, las que faltan (3 como mucho), con fondo
 semitransparente. Las dos cuentan la partida en curso: la cartera de Alan
 solo suma al acabar, así que da `Cartera.misiones_en_partida(parciales)`
-(contrato en `adam/contrato-misiones`, para que lo revise Alan) y la
-interfaz le pasa el tiempo y los eliminados (`seguimiento_misiones.gd`,
-`lista_misiones.gd`). PR #50 (el contrato, lo revisa Alan) y PR #51 (la
-interfaz, encima), en verde y sin fusionar; sin publicar.
+(el contrato, en `cartera.gd`, de Alan) y la interfaz le pasa el tiempo y
+los eliminados (`seguimiento_misiones.gd`, `lista_misiones.gd`). PR #50 (el contrato) y PR #51 (la interfaz), fusionados
+por Adam sin la revisión de Alan el 09/12 (decisión de Adam, para acabar el
+juego) y publicados en la v1.26.
 
 Falta: en una partida continuada, los eliminados de antes de guardar no se
 ven en el seguimiento hasta acabar (al final sí cuentan).
