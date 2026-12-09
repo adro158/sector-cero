@@ -161,6 +161,8 @@ teclas al tocar el teclado o el ratón.
     aspecto, no cómo juega, y en red los demás te ven con ella.
   - **Perfil:** tu título, el marco de tu placa en red, tu estela, tu icono y
     el tema de color del filtro CRT, de lo que hayas conseguido.
+  - **Con cuenta**, tus bits, tus skins, el pase y las misiones se guardan
+    también en ella: son los mismos en cualquier ordenador y en la web.
   - **Misiones:** 3 diarias y 3 semanales (una de un personaje), con su
     progreso y lo que dan. Puedes cambiar una diaria al día. La primera
     partida de cada día da unos bits más por los días seguidos (la racha).

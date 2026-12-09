@@ -107,3 +107,53 @@ partidas enteras, dos desde el minuto 10 y dos desde el 15 (con victorias
 contra NÚCLEO CERO); después del cambio, el mismo registro, comparado línea a
 línea. La red, con dos copias del juego (el cliente recibe el estado y el
 anfitrión ve moverse al compañero).
+
+## Después: la cartera en la cuenta
+
+Adam: «He probado y cuando he cambiado la skin desde mi ordenador he cerrado
+el juego y he ido a la web pues no tenia la skin cambiada».
+
+**La causa.** La elección sí había llegado a la cuenta (en Supabase, Mago 5,
+Segador 7 y Espadachín 5). Pero desde la v1.24 solo se puede llevar una skin
+que se tiene, y lo que se tiene está en la cartera de Alan, que solo se
+guardaba en cada sitio (`user://cartera.cfg`; decisión D3 de
+`plan_tienda.md`). En la web, la cartera estaba vacía y la skin salía como la
+original. Adam: «Sí, guárdala».
+
+**Cómo:**
+- **La tabla `cartera`** en Supabase, creada con el conector (migración
+  `cartera`), como la de la partida guardada: una fila por cuenta, con el
+  texto entero del `ConfigFile`; cada uno solo lee y cambia la suya. SQL en
+  `plan_cuentas.md`.
+- **El contrato en `cartera.gd`** (de Alan, en su PR aparte): la señal
+  `guardada` al guardarse, `texto()`, y `poner_texto()`, que la sustituye y
+  avisa con `cargada`.
+- **`cartera_cuenta.gd`** (nuevo, sin `class_name`, hijo de `cuenta.gd` como
+  `cuenta_opciones.gd`):
+  - al entrar en la cuenta se baja la de la cuenta;
+  - si la cuenta no tiene, se sube la de aquí (lo jugado sin cuenta);
+  - después, cada vez que se guarda, se sube.
+  - Hasta haberla bajado no sube nada: si no, la cartera vacía de la web la
+    primera vez pisaría la de la cuenta.
+  - Si una subida falla (sin conexión), se apunta, y al volver gana la de
+    aquí.
+  - La de otra cuenta no se le da a una cuenta nueva: empieza de cero.
+  - Con la cartera de prueba (`cartera=demo`), nada.
+- El menú pone las skins al día cuando llega la cartera (`cargada`): si la
+  opción de la skin llega antes, se veía la original.
+
+**Probado:**
+- Con una cuenta de mentira que guarda en memoria lo que «sube», los cuatro
+  casos: la web vacía baja los 500 bits de la cuenta; al guardar se sube
+  (510); sin conexión gana lo de aquí al volver (520 en los dos sitios); otra
+  cuenta empieza de cero y la de Adam sigue igual.
+- Las reglas de la tabla, en una transacción deshecha: cada uno escribe y
+  cambia la suya, no la de otro, solo ve la suya y sin cuenta no ve nada.
+- `/validar` y el simulador, sin que las partidas simuladas toquen la
+  cartera.
+
+**Sin probar:** con tu cuenta de verdad, en el ordenador y en la web, hasta
+que se publique.
+
+`plan_tienda.md` es de Alan: la línea de D3 («hecho el 09/12») se le pide en
+la #34.
