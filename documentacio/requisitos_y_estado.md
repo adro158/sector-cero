@@ -478,6 +478,18 @@ salió en la v1.26): la cuenta en la web, que no bajaba nada (gzip); las
 letras de las tarjetas en la web; la pantalla completa en la web, y en
 táctil elegir personaje tocando su retrato y un botón para ver el equipo.
 
+### La cartera en la cuenta (09/12)
+
+Adam probó a cambiar la skin en el ordenador y en la web salía la original:
+la elección sí llegaba a la cuenta, pero la cartera (lo conseguido) solo se
+guardaba en cada sitio (decisión D3 de `plan_tienda.md`, «pasarlo a
+Supabase, al final y solo si sobra tiempo (y Adam quiere)»), y en la web,
+vacía, la skin no se tenía. Adam: «Sí, guárdala». Con cuenta, la cartera se
+guarda entera en la tabla `cartera` de Supabase (`cartera_cuenta.gd`, hijo
+de `cuenta.gd`, como las opciones): al entrar se baja la de la cuenta; si
+no tiene, se sube la de aquí; cada vez que se guarda, se sube. Contrato en
+`cartera.gd` (de Alan): `guardada`, `cargada`, `texto()` y `poner_texto()`.
+
 ### Las misiones en la pausa y en el HUD (01/12, issue #48)
 
 En la pausa, al lado de los botones, las 6 misiones con su progreso; en la

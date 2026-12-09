@@ -219,7 +219,28 @@ create policy "borrar mi partida guardada" on public.partida_guardada for delete
 revoke all on public.partida_guardada from anon, authenticated;
 grant select, insert, update, delete on public.partida_guardada to authenticated;
 
--- Para las skins, más adelante: lo que tiene cada jugador. Se puede leer
+-- La cartera de cada jugador (09/12, cartera_cuenta.gd): los bits, las
+-- misiones, el pase, los logros y lo conseguido, como el texto de su
+-- ConfigFile. Una por cuenta; guardar otra la sustituye. Solo la suya. Creada
+-- el 09/12 con el conector (migración cartera). Sin antitrampas: el jugador
+-- podría subirse una cartera hecha a mano (D16 de plan_tienda.md).
+create table public.cartera (
+  usuario uuid primary key default auth.uid() references public.perfiles (id) on delete cascade,
+  texto text not null check (octet_length(texto) < 65536),
+  guardada timestamptz not null default now()
+);
+alter table public.cartera enable row level security;
+create policy "leer mi cartera" on public.cartera for select
+  to authenticated using (usuario = (select auth.uid()));
+create policy "guardar mi cartera" on public.cartera for insert
+  to authenticated with check (usuario = (select auth.uid()));
+create policy "cambiar mi cartera" on public.cartera for update
+  to authenticated using (usuario = (select auth.uid()))
+  with check (usuario = (select auth.uid()));
+revoke all on public.cartera from anon, authenticated;
+grant select, insert, update on public.cartera to authenticated;
+
+-- Para las skins, más adelante (no se usa: la cartera de arriba lo lleva): lo que tiene cada jugador. Se puede leer
 -- lo propio, pero no hay regla para añadir: las skins solo las podrá dar el
 -- servidor (una Edge Function), para que no se puedan trucar desde el juego.
 create table public.inventario (

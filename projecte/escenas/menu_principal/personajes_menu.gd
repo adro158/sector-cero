@@ -14,6 +14,7 @@ extends HBoxContainer
 signal elegido(indice: int)
 
 const DatosSkin := preload("res://recursos/skins/datos_skin.gd")
+const Cartera := preload("res://globales/cartera.gd")
 const Piezas := preload("res://escenas/menu_principal/piezas_menu.gd")
 ## En el mismo orden que el armario.
 const PERSONAJES := [
@@ -69,6 +70,10 @@ func _ready() -> void:
 		_carteles.append(cartel)
 	_poner_hojas()
 	GestorGuardado.opcion_cambiada.connect(_al_cambiar_opcion)
+	# Y al llegar la cartera de la cuenta (cartera_cuenta.gd): hasta entonces,
+	# una skin que no se tiene aquí sale como la original.
+	if Cartera.actual != null:
+		Cartera.actual.cargada.connect(_poner_hojas)
 
 
 ## El cartel encima de la cabeza: el nombre, la herramienta y la ulti, con el

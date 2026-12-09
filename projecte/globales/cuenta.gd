@@ -27,6 +27,7 @@ const RUTA := "user://cuenta.cfg"
 const NOMBRE_VALIDO := "^[A-Za-z0-9_]{3,14}$"
 const SIN_CONEXION := "Sin conexión con el servidor: puedes jugar como invitado."
 const CuentaOpciones := preload("res://globales/cuenta_opciones.gd")
+const CarteraCuenta := preload("res://globales/cartera_cuenta.gd")
 
 ## Para que una petición espere a la renovación de la sesión que ya está en
 ## marcha (_renovar).
@@ -68,6 +69,7 @@ func _ready() -> void:
 	_pendientes = _fichero.get_value("cola", "partidas", [])
 	BusEventos.partida_terminada.connect(_al_terminar_partida)
 	add_child(CuentaOpciones.new())
+	add_child(CarteraCuenta.new())
 	if activada() and _renovacion != "":
 		_arrancar.call_deferred()
 
