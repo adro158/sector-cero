@@ -1,8 +1,8 @@
 # 27/11/2026 — Alan — Las misiones diarias que no se renovaban
 
 **Participantes:** Alan (con Claude Code), en el instituto (VM con Windows
-10). **Duración:** por apuntar (se pregunta al cerrar). **Horas
-acumuladas:** las 14 de `2026-11-25_alan_interfaz-skins.md` más las de hoy.
+10). **Duración:** 3 h (las dijo Alan el 01/12). **Horas acumuladas:** 17 h: las
+14 de `2026-11-25_alan_interfaz-skins.md` más estas 3.
 
 ## Qué se ha hecho
 
@@ -46,12 +46,30 @@ semanales no se tocan al cambiar solo de día.
 - **`/validar`:** import y arranque sin errores (solo el aviso conocido del
   audio), 16 clases y el simulador desde el minuto 10 igual que siempre.
 
+## Publicada la v1.25 (27/11)
+
+Alan pidió fusionarlo y publicarlo ya, sin esperar la revisión de Adam,
+«si funciona realmente». Queda apuntado en el #49.
+
+- **Antes, una prueba de extremo a extremo** con la cartera del juego, con
+  un fichero de prueba borrado después:
+  - el 27 se cobra una partida y se hacen las tres diarias;
+  - el 28, «Lanza 5 ultis» vuelve a salir a 0/5;
+  - otra partida la cumple de nuevo.
+- **Novedades:** `documentacio/novedades/v1.25.txt`, en el mismo PR.
+- **La fusión:** PR #49 con squash, con la comprobación en verde.
+- **`/validar` en `main` (2e7d95a):** sin errores, 16 clases y el
+  simulador igual. `project.godot` no cambia desde la v1.24, así que no
+  hace falta subir `EJECUTABLE_MINIMO`.
+- **Aviso a Adam** con el número, en el #49. Después, la etiqueta `v1.25`.
+- **La release:** la Action «Publicar release» acabó bien (run
+  46033113726). La release «Sector Cero v1.25» tiene sus 7 ficheros.
+
 ## Estado al cerrar
 
-Commit en la rama `alan/misiones-diarias`, sin subir.
+El arreglo está en `main` y publicado en la v1.25. Esta nota va en la rama
+`alan/v1.25-publicada`.
 
 ## Siguiente paso
 
-- **Subir la rama con su PR** («ya he acabado»).
-- **Publicarlo** en la versión siguiente, con la novedad «Arreglado: las
-  misiones diarias que se repetían al día siguiente salían ya hechas».
+Que Adam vea el #49, aunque ya esté fusionado.

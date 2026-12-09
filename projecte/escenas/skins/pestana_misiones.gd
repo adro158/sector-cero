@@ -9,6 +9,7 @@ extends VBoxContainer
 
 const Cartera := preload("res://globales/cartera.gd")
 const Recompensa := preload("res://globales/recompensa.gd")
+const AvisosCartera := preload("res://globales/avisos_cartera.gd")
 const ANCHO := 720.0
 const BITS := Color("#00E5FF")
 const HECHA := Color("#4DFF99")
@@ -42,6 +43,8 @@ func poner_al_dia() -> void:
 	for hijo in _lista.get_children():
 		hijo.queue_free()
 	var misiones: Array = Cartera.actual.misiones()
+	# Vistas: ya no cuentan en el aviso de COLECCIÓN del menú.
+	AvisosCartera.ver_misiones(Cartera.actual)
 	_titulo("DIARIAS · se renuevan cada día")
 	for mision in misiones.filter(func(m): return m.tipo == "diaria"):
 		_lista.add_child(_fila(mision))

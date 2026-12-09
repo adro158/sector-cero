@@ -97,9 +97,9 @@ Puesto al día el 24/11. Lo hecho está en la bitácora (desde el 05/11, un
 fichero por sesión en `bitacora/`); aquí solo queda lo que falta y lo
 necesario para hacerlo.
 
-**Publicado:** la última es la **v1.25** (27/11, de Alan: las misiones
-que se repetían al día siguiente empiezan de cero; #49). Antes, la **v1.24**
-(25/11, de Alan: la cartera, con
+**Publicado:** la última es la **v1.25** (27/11, de Alan: el arreglo de las
+misiones diarias que se repetían al día siguiente y salían ya hechas, PR #49;
+novedades en `documentacio/novedades/v1.25.txt`). Antes, la **v1.24** (25/11, de Alan: la cartera, con
 los bits, las misiones, el pase, los logros, la tienda y el perfil, y la
 interfaz de skins; PR #40 a #46; novedades en
 `documentacio/novedades/v1.24.txt`). Antes, la **v1.23** (24/11, de Adam:
@@ -467,13 +467,26 @@ Falta:
 - la misión de hoy y el aviso de COLECCIÓN, cuando Alan tenga las misiones
   y el pase (issue #35)
 - probar la partida guardada en la nube con una cuenta de verdad
-- el PR #52 (`adam/partir-red`): que lo revise Alan y fusionarlo
-- partir `estilo_interfaz.gd`, que pasa de las 200 líneas
 
-Arreglado después de la v1.23 (rama `adam/arreglos-web-movil`, sin publicar
-hasta la versión siguiente): la cuenta en la web, que no bajaba nada (gzip);
-las letras de las tarjetas en la web; la pantalla completa en la web, y en
-táctil elegir personaje tocando su retrato y un botón para ver el equipo.
+Arreglado después de la v1.23 (PR #39, en `main` desde el 01/12; no fue en
+la v1.24 ni en la v1.25 y sale en la siguiente): la cuenta en la web, que no
+bajaba nada (gzip); las letras de las tarjetas en la web; la pantalla
+completa en la web, y en táctil elegir personaje tocando su retrato y un
+botón para ver el equipo.
+
+### Las misiones en la pausa y en el HUD (01/12, issue #48)
+
+En la pausa, al lado de los botones, las 6 misiones con su progreso; en la
+partida, arriba a la derecha, las que faltan (3 como mucho), con fondo
+semitransparente. Las dos cuentan la partida en curso: la cartera de Alan
+solo suma al acabar, así que da `Cartera.misiones_en_partida(parciales)`
+(contrato en `adam/contrato-misiones`, para que lo revise Alan) y la
+interfaz le pasa el tiempo y los eliminados (`seguimiento_misiones.gd`,
+`lista_misiones.gd`). PR #50 (el contrato, lo revisa Alan) y PR #51 (la
+interfaz, encima), en verde y sin fusionar; sin publicar.
+
+Falta: en una partida continuada, los eliminados de antes de guardar no se
+ven en el seguimiento hasta acabar (al final sí cuentan).
 
 ### Para la entrega
 
