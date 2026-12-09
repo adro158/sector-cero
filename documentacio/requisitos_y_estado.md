@@ -97,7 +97,9 @@ Puesto al día el 24/11. Lo hecho está en la bitácora (desde el 05/11, un
 fichero por sesión en `bitacora/`); aquí solo queda lo que falta y lo
 necesario para hacerlo.
 
-**Publicado:** la última es la **v1.26** (09/12, de Adam: las misiones en la
+**Publicado:** la última es la **v1.27** (09/12, de Adam: la cartera en la
+cuenta, la misma en todos lados; PR #58 y #59; novedades en
+`documentacio/novedades/v1.27.txt`). Antes, la **v1.26** (09/12, de Adam: las misiones en la
 pausa y en el HUD, la misión de hoy y el aviso de COLECCIÓN en el menú, la
 banda COLECCIÓN de Alan y los arreglos de la web y el móvil; PR #39, #50 a
 #52, #54 a #56; novedades en `documentacio/novedades/v1.26.txt`). Antes, la
@@ -478,7 +480,7 @@ salió en la v1.26): la cuenta en la web, que no bajaba nada (gzip); las
 letras de las tarjetas en la web; la pantalla completa en la web, y en
 táctil elegir personaje tocando su retrato y un botón para ver el equipo.
 
-### La cartera en la cuenta (09/12)
+### La cartera en la cuenta (09/12, PR #58 y #59, en la v1.27)
 
 Adam probó a cambiar la skin en el ordenador y en la web salía la original:
 la elección sí llegaba a la cuenta, pero la cartera (lo conseguido) solo se
