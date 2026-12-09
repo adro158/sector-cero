@@ -239,8 +239,11 @@ nodo (`bits_cambiados`, `mision_completada`, `pase_cambiado`,
 pantalla final lee `Cartera.actual.ultima_ganancia()`. El menú (#35) lee de
 `globales/avisos_cartera.gd` la misión de hoy (`mision_de_hoy(cartera)`:
 {texto, progreso, objetivo, hecha}) y el número del aviso sobre COLECCIÓN
-(`numero(cartera)`: niveles del pase y misiones hechas sin ver). El simulador la aparta
-del bus (`_apartar_cartera`), como a la cuenta. Lo que se lleva puesto del pase
+(`numero(cartera)`: niveles del pase y misiones hechas sin ver). La pausa y
+el HUD (de Adam, #48) leen `Cartera.actual.misiones_en_partida(parciales)`:
+las misiones contando la partida en curso (`parciales`: `tiempo` y
+`eliminados` de ahora), solo para enseñarlas. El simulador la aparta del bus
+(`_apartar_cartera`), como a la cuenta. Lo que se lleva puesto del pase
 (título, marco, estela, icono y tema) va en la opción `"perfil"` de
 `GestorGuardado`, y `Premios.perfil(cartera)` lo da solo si se tiene; en red
 viaja en el saludo de la sala (el campo `perfil` de cada jugador) y

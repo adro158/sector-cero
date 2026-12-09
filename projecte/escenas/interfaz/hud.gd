@@ -5,7 +5,8 @@ extends Control
 ## final, en la fase 2) arriba en el centro, y la columna de mejoras elegidas a
 ## la izquierda. La vida va en una barra sobre el propio personaje; el equipo,
 ## abajo barra_equipo.gd y con C panel_equipo.gd, y el negro entre fases,
-## pantalla_fase.gd.
+## pantalla_fase.gd. Las misiones, arriba a la derecha
+## (seguimiento_misiones.gd).
 ##
 ## Solo escucha señales del BusEventos. Los niveles de cada mejora los anotan
 ## el panel de mejoras y la ruleta al elegir, en un diccionario que comparten.
@@ -22,6 +23,7 @@ const MedidorResistencia := preload("res://escenas/interfaz/medidor_resistencia.
 const ContadorFps := preload("res://escenas/interfaz/contador_fps.gd")
 const AvisosHud := preload("res://escenas/interfaz/avisos_hud.gd")
 const Consejos := preload("res://escenas/interfaz/consejos.gd")
+const SeguimientoMisiones := preload("res://escenas/interfaz/seguimiento_misiones.gd")
 const MARCO_RELOJ := preload("res://medios/interfaz/reloj_marco.png")
 const Icono := AvisosHud.Icono
 
@@ -67,8 +69,12 @@ func _ready() -> void:
 	for i in get_child_count() - de_la_escena:
 		move_child(get_child(de_la_escena + i), i)
 
+	# Las misiones (#48): el seguimiento de la esquina, y la pausa las enseña
+	# pidiéndoselas a él, para que digan lo mismo.
+	var misiones := SeguimientoMisiones.new()
+	$MenuPausa.misiones = misiones
 	# Los primeros hijos: así quedan por debajo de la pausa y las mejoras.
-	for panel in [PanelEquipo.new(), BarraEquipo.new(), FichaEnemigo.new(), MedidorResistencia.new(), ContadorFps.new()]:
+	for panel in [PanelEquipo.new(), BarraEquipo.new(), FichaEnemigo.new(), MedidorResistencia.new(), ContadorFps.new(), misiones]:
 		add_child(panel)
 		move_child(panel, 0)
 	$PanelMejoras.niveles = niveles_mejora

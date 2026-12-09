@@ -12,6 +12,9 @@ extends Node
 ## personaje, skins}: personaje, su índice en el equipo (0, 1 o 2), y skins,
 ## las que eligió en su ordenador ({"Mago": 12}, desde el 18/11).
 ##
+## Lo que decide el anfitrión sobre la sala (quién entra, con qué personaje y
+## quién se va) está en anfitrion_red.gd.
+##
 ## Lo crea Transicion al arrancar, como cuenta.gd: sin autoload nuevo, sin
 ## tocar project.godot ni subir EJECUTABLE_MINIMO. Sin class_name.
 
@@ -20,6 +23,7 @@ signal error_de_red(texto: String)
 
 const CodigoSala := preload("res://globales/codigo_sala.gd")
 const ReglasSala := preload("res://globales/reglas_sala.gd")
+const AnfitrionRed := preload("res://globales/anfitrion_red.gd")
 const Premios := preload("res://globales/premios.gd")
 const PUERTO := 7777
 ## Lo más que puede ocupar un estado al descomprimirlo (uno con 600 enemigos
@@ -62,8 +66,14 @@ func mi_id() -> int:
 	return multiplayer.get_unique_id() if _en_red else 1
 
 
+## Los de la sala. En el anfitrión, anfitrion_red.gd cambia esta misma lista.
 func jugadores() -> Array:
 	return _jugadores
+
+
+## En el anfitrión: la partida ya ha empezado y no entra nadie más.
+func empezada() -> bool:
+	return _empezada
 
 
 ## Abre la sala en este ordenador y devuelve su código ("" si no se puede).
@@ -109,22 +119,16 @@ func salir() -> void:
 ## Pide llevar ese personaje en la sala (el anfitrión decide si está libre).
 func elegir_personaje(indice: int) -> void:
 	if es_anfitrion():
-		_poner_personaje(1, indice)
+		AnfitrionRed.poner_personaje(self, 1, indice)
 	else:
-		_mandar(["personaje", indice], 1)
+		mandar(["personaje", indice], 1)
 
 
 ## Solo el anfitrión: empieza la partida para todos.
 func empezar() -> void:
-	if not es_anfitrion():
-		return
-	_empezada = true
-	# Solo a los de la sala: uno que acaba de conectar y aún no ha saludado no
-	# está en la lista y no debe entrar en la partida.
-	for jugador in _jugadores:
-		if jugador.id != 1:
-			_mandar(["empieza", _jugadores], jugador.id)
-	BusEventos.partida_en_red_empieza.emit(_jugadores)
+	if es_anfitrion():
+		_empezada = true
+		AnfitrionRed.empezar(self)
 
 
 ## Cliente → anfitrión, cada fotograma: lo que ha pulsado. fiable: lo que
@@ -132,7 +136,7 @@ func empezar() -> void:
 ## en el siguiente fotograma.
 func enviar_entrada(entrada: Dictionary, fiable := false) -> void:
 	var modo := MultiplayerPeer.TRANSFER_MODE_RELIABLE if fiable else MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED
-	_mandar(["entrada", entrada], 1, modo)
+	mandar(["entrada", entrada], 1, modo)
 
 
 ## Anfitrión → clientes, unas 20 veces por segundo: si se pierde uno, el
@@ -142,16 +146,16 @@ func enviar_entrada(entrada: Dictionary, fiable := false) -> void:
 ## el estado entero: en la red de clase, eso eran tirones (18/11).
 func enviar_estado(estado: Dictionary, destino := 0) -> void:
 	var comprimido := var_to_bytes(estado).compress(FileAccess.COMPRESSION_DEFLATE)
-	_mandar(["estado", comprimido], destino, MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED)
+	mandar(["estado", comprimido], destino, MultiplayerPeer.TRANSFER_MODE_UNRELIABLE_ORDERED)
 
 
 ## Anfitrión → clientes: algo que ha pasado, que sí tiene que llegar.
 func enviar_suceso(suceso: String, datos: Array) -> void:
-	_mandar(["suceso", suceso, datos])
+	mandar(["suceso", suceso, datos])
 
 
-## destino 0: a todos.
-func _mandar(mensaje: Array, destino := 0, modo := MultiplayerPeer.TRANSFER_MODE_RELIABLE) -> void:
+## destino 0: a todos. Lo usan red.gd y anfitrion_red.gd.
+func mandar(mensaje: Array, destino := 0, modo := MultiplayerPeer.TRANSFER_MODE_RELIABLE) -> void:
 	if _en_red:
 		(multiplayer as SceneMultiplayer).send_bytes(var_to_bytes(mensaje), destino, modo)
 
@@ -162,11 +166,8 @@ func _al_recibir(id: int, bytes: PackedByteArray) -> void:
 		return
 	match mensaje[0]:
 		"hola":
-			# Las skins, desde el 18/11: de otra versión no llegan (se rechaza igual).
-			var skins: Variant = mensaje[3] if mensaje.size() > 3 else {}
-			_al_saludar(id, mensaje[1], mensaje[2], ReglasSala.skins_validas(skins))
-			# Y el perfil (título, marco, estela...), desde el 19/11.
-			_poner_perfil(id, mensaje[4] if mensaje.size() > 4 else {})
+			if es_anfitrion():
+				AnfitrionRed.saludar(self, id, mensaje)
 		"rechazo":
 			salir()
 			error_de_red.emit(mensaje[1])
@@ -175,7 +176,7 @@ func _al_recibir(id: int, bytes: PackedByteArray) -> void:
 			BusEventos.sala_cambiada.emit(_jugadores)
 		"personaje":
 			if es_anfitrion():
-				_poner_personaje(id, mensaje[1])
+				AnfitrionRed.poner_personaje(self, id, mensaje[1])
 		"empieza":
 			BusEventos.partida_en_red_empieza.emit(mensaje[1])
 		"entrada":
@@ -189,54 +190,16 @@ func _al_recibir(id: int, bytes: PackedByteArray) -> void:
 			BusEventos.suceso_recibido.emit(mensaje[1], mensaje[2])
 
 
-## Al conectar, el cliente se presenta con su nombre, su versión y sus skins.
+## Al conectar, el cliente se presenta con su nombre, su versión, sus skins y,
+## desde el 19/11, su perfil del pase (título, marco, estela...).
 func _al_entrar_en_la_sala() -> void:
-	_mandar(["hola", _nombre, Version.ACTUAL, _mis_skins(), _mi_perfil()], 1)
-
-
-## En el anfitrión: entra si tiene la misma versión y queda sitio, con el
-## primer personaje libre (reglas_sala.gd).
-func _al_saludar(id: int, nombre: String, version: String, skins: Dictionary) -> void:
-	if not es_anfitrion():
-		return
-	var motivo := "La partida ya ha empezado." if _empezada else ReglasSala.motivo_rechazo(_jugadores, version)
-	if motivo != "":
-		_rechazar(id, motivo)
-		return
-	_jugadores.append({"id": id, "nombre": nombre, "personaje": ReglasSala.primer_personaje_libre(_jugadores), "skins": skins})
-	_avisar_sala()
-
-
-func _rechazar(id: int, texto: String) -> void:
-	_mandar(["rechazo", texto], id)
-	# Un momento después, para que le llegue el mensaje antes de cortar.
-	# Si ya se ha ido solo (lo normal al recibir el rechazo), nada: cortar a uno
-	# que no está da un error.
-	get_tree().create_timer(0.5).timeout.connect(func():
-		if multiplayer.multiplayer_peer is ENetMultiplayerPeer and id in multiplayer.get_peers():
-			multiplayer.multiplayer_peer.disconnect_peer(id))
-
-
-## Si está libre (y existe), ese jugador pasa a llevarlo.
-func _poner_personaje(id: int, indice: int) -> void:
-	if ReglasSala.poner_personaje(_jugadores, id, indice):
-		_avisar_sala()
-
-
-## El anfitrión manda la lista a todos y la avisa aquí.
-func _avisar_sala() -> void:
-	_mandar(["sala", _jugadores])
-	BusEventos.sala_cambiada.emit(_jugadores)
+	mandar(["hola", _nombre, Version.ACTUAL, _mis_skins(), _mi_perfil()], 1)
 
 
 ## Se ha ido un cliente: sale de la sala y su personaje queda libre.
 func _al_desconectarse(id: int) -> void:
-	# El rechazado (versión distinta, sala llena) nunca entró en la sala.
-	if not es_anfitrion() or not _jugadores.any(func(jugador): return jugador.id == id):
-		return
-	_jugadores = _jugadores.filter(func(jugador): return jugador.id != id)
-	_avisar_sala()
-	BusEventos.jugador_desconectado.emit(id)
+	if es_anfitrion() and AnfitrionRed.quitar(self, id):
+		BusEventos.jugador_desconectado.emit(id)
 
 
 func _al_fallar() -> void:
@@ -268,14 +231,3 @@ func _mis_skins() -> Dictionary:
 ## título, marco, estela, icono y tema, solo lo que tiene.
 func _mi_perfil() -> Dictionary:
 	return Premios.perfil(load("res://globales/cartera.gd").actual)
-
-
-## En el anfitrión: el perfil de uno que acaba de entrar, con solo lo que
-## tiene sentido (premios.gd), y la sala a todos.
-func _poner_perfil(id: int, valor: Variant) -> void:
-	if not es_anfitrion():
-		return
-	for jugador in _jugadores:
-		if jugador.id == id:
-			jugador.perfil = Premios.perfil_de_red(valor)
-			_avisar_sala()
