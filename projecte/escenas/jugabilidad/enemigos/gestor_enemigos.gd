@@ -12,12 +12,14 @@ const MAXIMO_ENEMIGOS := 600
 const DURACION_DESTELLO := 0.1
 ## Lo que tarda la horda en huir y desvanecerse cuando llega el jefe.
 const DURACION_HUIDA := 1.2
-const MATERIAL_HORDA := preload("res://medios/shaders/horda.tres")
 const EmbestidaHorda := preload("res://escenas/jugabilidad/enemigos/embestida_horda.gd")
 const VolteoHorda := preload("res://escenas/jugabilidad/enemigos/volteo_horda.gd")
 const BarraVida := preload("res://escenas/jugabilidad/enemigos/barra_vida_enemigo.gd")
 const Dificultad := preload("res://globales/dificultad.gd")
 const Jugadores := preload("res://escenas/jugabilidad/jugadores.gd")
+## La red de los clientes y la preparación del dibujo, aparte desde el 09/12.
+const HordaRed := preload("res://escenas/jugabilidad/enemigos/horda_red.gd")
+const MultimeshHorda := preload("res://escenas/jugabilidad/enemigos/multimesh_horda.gd")
 
 @export var datos: DatosTipoEnemigo
 @export var radio_separacion: float = 26.0
@@ -58,19 +60,8 @@ var _huye := PackedByteArray()
 ## Multijugador: en los clientes no simula, dibuja la horda que manda el
 ## anfitrión (estado_red.gd).
 var solo_dibujar := false
-## En los clientes, el aviso de embestida de cada vivo (poner_desde_red).
-var _avisos_red := PackedFloat32Array()
-## En los clientes, con qué velocidad sigue andando cada vivo hasta el
-## siguiente estado, dónde estaba cada id en el anterior y su paso de física
-## en el anfitrión (poner_desde_red).
-var _velocidades_red := PackedVector2Array()
-var _antes_red := {}
-var _paso_red := 0
-## Segundos desde el último estado. Si el anfitrión se para (eligiendo una
-## mejora, en la derrota), los estados dejan de llegar: pasado este rato, la
-## horda se para también en vez de seguir andando sola.
-var _desde_estado_red := 0.0
-const SIGUE_ANDANDO_RED := 0.15
+## En los clientes, lo que llega del anfitrión (horda_red.gd).
+var _red: HordaRed
 
 @onready var _horda: MultiMeshInstance2D = $Horda
 
@@ -83,13 +74,15 @@ func _ready() -> void:
 	_destellos.resize(MAXIMO_ENEMIGOS)
 	_ids.resize(MAXIMO_ENEMIGOS)
 	_huye.resize(MAXIMO_ENEMIGOS)
-	_velocidades_red.resize(MAXIMO_ENEMIGOS)
+	_red = HordaRed.new(MAXIMO_ENEMIGOS)
 	_rejilla = RejillaEspacial.new(radio_separacion)
 	if datos.embiste:
 		_embestida = EmbestidaHorda.new(datos, MAXIMO_ENEMIGOS)
 	if datos.se_voltea:
 		_volteo = VolteoHorda.new(MAXIMO_ENEMIGOS)
-	_preparar_multimesh()
+	MultimeshHorda.preparar(_horda, datos, MAXIMO_ENEMIGOS)
+	# Lo que se dibuja aquí mismo: las barras de vida, que son sprites.
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	# Las barras de vida se dibujan en este nodo: la horda, que es su hijo, va
 	# detrás para que no las tape.
 	_horda.show_behind_parent = datos.mostrar_vida
@@ -237,43 +230,11 @@ func mas_cercano(desde: Vector2, radio: float) -> Vector2:
 	return mejor
 
 
-func _preparar_multimesh() -> void:
-	var malla := QuadMesh.new()
-	malla.size = Vector2(datos.tamano, datos.tamano)
-
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_2D
-	# Los datos propios de cada enemigo son su destello y, en los que embisten,
-	# el aviso. Los lee el shader. Hay que activarlo antes de fijar el número de
-	# instancias.
-	multimesh.use_custom_data = true
-	multimesh.mesh = malla
-	multimesh.instance_count = MAXIMO_ENEMIGOS
-	multimesh.visible_instance_count = 0
-
-	_horda.multimesh = multimesh
-	# Una copia del material por tipo: cada uno tiene sus fotogramas y su
-	# velocidad de animación.
-	var material: ShaderMaterial = MATERIAL_HORDA.duplicate()
-	_horda.material = material
-	_horda.texture = datos.textura
-	if datos.animacion != null:
-		_horda.texture = datos.animacion
-		# Los fotogramas son cuadrados: caben tantos como el ancho entre el alto.
-		material.set_shader_parameter("fotogramas", float(datos.animacion.get_width() / datos.animacion.get_height()))
-		material.set_shader_parameter("fotogramas_por_segundo", datos.fotogramas_por_segundo)
-	_horda.modulate = Color.WHITE if datos.textura else datos.color
-	_horda.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# Y lo que se dibuja aquí mismo: las barras de vida, que son sprites.
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-
-
 func _physics_process(delta: float) -> void:
 	if solo_dibujar:
-		_desde_estado_red += delta
-		if _desde_estado_red < SIGUE_ANDANDO_RED:
+		if _red.sigue_andando(delta):
 			for i in _vivos:
-				_posiciones[i] += _velocidades_red[i] * delta
+				_posiciones[i] += _red.velocidad(i) * delta
 		_volcar_al_multimesh(delta)
 		return
 	# Primero se retiran los muertos y después se reconstruye la rejilla. Al
@@ -308,33 +269,17 @@ func datos_red(centro: Vector2, radio: float) -> Array:
 	return [posiciones, avisos, ids, Engine.get_physics_frames()]
 
 
-## ... y ponerlos (en los clientes). El aviso hace falta para poder esquivar
-## al troyano también allí. Con los ids se sabe dónde estaba cada uno en el
-## estado anterior, y de ahí sale la velocidad con la que sigue andando hasta
-## el siguiente: sin ella, la horda iba a saltos, 20 por segundo (Adam,
-## 18/11). El tiempo entre los dos es el del anfitrión (sus pasos de física),
-## no el de llegada, que varía con la red.
+## ... y ponerlos (en los clientes), con la velocidad con la que sigue andando
+## cada uno hasta el siguiente estado (horda_red.gd).
 func poner_desde_red(datos_anfitrion: Array) -> void:
 	var posiciones: PackedVector2Array = datos_anfitrion[0]
 	var ids: PackedInt32Array = datos_anfitrion[2]
-	var segundos: float = (datos_anfitrion[3] - _paso_red) / float(Engine.physics_ticks_per_second)
-	_paso_red = datos_anfitrion[3]
-	_desde_estado_red = 0.0
-	var antes := _antes_red
-	_antes_red = {}
+	var segundos := _red.empezar(datos_anfitrion[3], datos_anfitrion[1])
 	_vivos = mini(posiciones.size(), MAXIMO_ENEMIGOS)
 	for i in _vivos:
 		_posiciones[i] = posiciones[i]
 		_ids[i] = ids[i]
-		_antes_red[ids[i]] = posiciones[i]
-		_velocidades_red[i] = Vector2.ZERO
-		if antes.has(ids[i]) and segundos > 0.0:
-			var velocidad: Vector2 = (posiciones[i] - antes[ids[i]]) / segundos
-			# Más rápido que una embestida es que ha reaparecido en otro sitio:
-			# ese no se mueve hasta el siguiente.
-			if velocidad.length() < datos.velocidad * 4.0:
-				_velocidades_red[i] = velocidad
-	_avisos_red = datos_anfitrion[1]
+		_red.anotar(i, ids[i], posiciones[i], segundos, datos.velocidad * 4.0)
 
 
 func _draw() -> void:
@@ -489,7 +434,7 @@ func _volcar_al_multimesh(delta: float) -> void:
 		var desfase := fmod(_ids[i] * 0.37, 1.0)
 		# En los clientes el aviso es el que manda el anfitrión.
 		if solo_dibujar:
-			aviso = _avisos_red[i] if i < _avisos_red.size() else 0.0
+			aviso = _red.aviso(i)
 		# El cuarto, cuánto se ha desvanecido huyendo.
 		var desvanecido := 1.0 - _huida / DURACION_HUIDA if _huyendo(i) else 0.0
 		multimesh.set_instance_custom_data(i, Color(_destellos[i] / DURACION_DESTELLO * destellos, aviso, desfase, desvanecido))

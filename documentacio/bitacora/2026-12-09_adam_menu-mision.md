@@ -81,3 +81,29 @@ Después, la etiqueta **v1.26** desde `main` (`/publicar`).
 - Siguiente: probar la v1.26 jugando (en casa y en el móvil) y decidir si
   se parten los scripts largos de la partida antes del vídeo; después, el
   vídeo y la presentación.
+
+## Después: los scripts largos de la partida («solo lo fácil»)
+
+Publicada la v1.26, Adam: «sigue». Antes de partir los cuatro scripts más
+largos de la partida se le explicó que no se parten fácil
+(`gestor_enemigos.gd` guarda la horda en arrays empaquetados que usa casi
+cada función, por rendimiento con 600 enemigos; los jefes tienen una máquina
+de estados de unas 100 líneas). Eligió **«Solo lo fácil»**: sacar lo que ya
+va solo, sin reescribir nada.
+
+- **`gestor_enemigos.gd`** (507 → 452): la red de los clientes pasa a
+  `horda_red.gd` (los avisos, las velocidades con las que sigue andando la
+  horda entre estados y el rato que sigue sola), y la preparación del
+  MultiMesh a `multimesh_horda.gd`. Sin `class_name`, como
+  `embestida_horda.gd` y `volteo_horda.gd`.
+- **`cambio_personaje.gd`, `jefe.gd` y `jefe_final.gd` se quedan:** mirados a
+  fondo, cada función toca a la vez el estado, la vida, la furia o el sprite;
+  sacarlas obligaría a pasar media clase como parámetro, y se explica peor que
+  tenerlo junto. Para la defensa se explican por secciones.
+
+**Cómo se ha comprobado que no cambia nada:** el simulador tiene las semillas
+fijas. Antes de tocar nada se guardó el registro minuto a minuto de dos
+partidas enteras, dos desde el minuto 10 y dos desde el 15 (con victorias
+contra NÚCLEO CERO); después del cambio, el mismo registro, comparado línea a
+línea. La red, con dos copias del juego (el cliente recibe el estado y el
+anfitrión ve moverse al compañero).
