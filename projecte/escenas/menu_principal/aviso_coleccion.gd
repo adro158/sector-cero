@@ -31,8 +31,6 @@ func _ready() -> void:
 	offset_top = -10.0
 	offset_right = offset_left + LADO
 	offset_bottom = offset_top + LADO
-	# Encima del botón de debajo y de su foco.
-	z_index = 1
 	_poner()
 
 
