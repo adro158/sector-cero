@@ -529,8 +529,8 @@ rehacerlos.
    - Grabar igual (`--write-movie`), revisar las fotos de cada plano y
      convertir a MP4.
 
-   El vídeo de 2:41 del 10/12 (`build/video/sector_cero.avi`) queda como
-   demostración larga, por si hace falta. Lo graba
+   El vídeo de 2:41 del 10/12 se borró (Adam): si hiciera falta, se vuelve
+   a grabar con el script de esta rama. Lo graba
    `herramientas/grabar_video.gd` con el modo película de Godot
    (`--write-movie`): juega el bot del simulador y el script pone el guion y
    los títulos. Sale en `build/video/sector_cero.avi` (no se sube: 1 GB en

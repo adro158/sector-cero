@@ -113,7 +113,9 @@ Adam eligió: **el vídeo lo graba Claude**, **todo en castellano**, y
   «quiero que sea como más o menos de 1 minuto de duración y tiene que ser
   como si fuera un tráiler para subir el juego a Steam», y sin el filtro
   CRT. Hoy no le da tiempo: queda apuntado, con lo que hay que cambiar, en
-  `requisitos_y_estado.md` («Para la entrega», punto 1).
+  `requisitos_y_estado.md` («Para la entrega», punto 1). El vídeo de 2:41
+  se ha borrado, a petición de Adam (se puede volver a grabar con el
+  script).
 - Siguiente: **rehacer el vídeo como tráiler de ~1 minuto sin CRT**,
   convertirlo a MP4, compartir las diapositivas con Alan, ensayar la defensa
   y probar la instalación en un ordenador limpio.
