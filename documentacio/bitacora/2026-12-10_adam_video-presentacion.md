@@ -109,6 +109,11 @@ Adam eligió: **el vídeo lo graba Claude**, **todo en castellano**, y
 
 - Rama `adam/video-presentacion`: el script del vídeo, el arreglo del aviso,
   `presentacion.md`, el estado y esta bitácora.
-- Siguiente: convertir el vídeo a MP4 para entregarlo, compartir las
-  diapositivas con Alan, ensayar la defensa y probar la instalación en un
-  ordenador limpio.
+- **Cambio de rumbo al final:** Adam ha visto el vídeo y lo quiere distinto:
+  «quiero que sea como más o menos de 1 minuto de duración y tiene que ser
+  como si fuera un tráiler para subir el juego a Steam», y sin el filtro
+  CRT. Hoy no le da tiempo: queda apuntado, con lo que hay que cambiar, en
+  `requisitos_y_estado.md` («Para la entrega», punto 1).
+- Siguiente: **rehacer el vídeo como tráiler de ~1 minuto sin CRT**,
+  convertirlo a MP4, compartir las diapositivas con Alan, ensayar la defensa
+  y probar la instalación en un ordenador limpio.

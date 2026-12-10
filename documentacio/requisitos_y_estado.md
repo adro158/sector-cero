@@ -512,7 +512,25 @@ ven en el seguimiento hasta acabar (al final sí cuentan).
 último de todo, cuando el juego esté acabado: si aún cambia, habría que
 rehacerlos.
 
-1. **Vídeo demostrativo: hecho el 10/12** (2:41). Lo graba
+1. **Vídeo: hay que rehacerlo (Adam, 10/12, sin tiempo para hacerlo ese
+   día).** Adam: «quiero que sea como más o menos de 1 minuto de duración y
+   tiene que ser como si fuera un tráiler para subir el juego a Steam», y
+   **sin el filtro CRT**. Lo que hay que cambiar en `grabar_video.gd`:
+   - **~1 minuto**: planos cortos (3-6 s) y rápidos, de lo más vistoso: la
+     horda llenando la pantalla, las ultis, el cambio de personaje, un
+     élite, Kernel Panic enfurecido, NÚCLEO CERO y sus formas. Nada de
+     explicar el menú ni COLECCIÓN paso a paso.
+   - **Tono de tráiler**: carteles cortos y grandes entre planos (no la
+     banda de abajo explicando), con un arranque fuerte y el cierre con el
+     logo, «SECTOR CERO» y dónde conseguirlo. La música de la partida y de
+     los jefes de fondo.
+   - **Sin CRT**: en `_poner_opciones()`, `crt` a `false` (solo en memoria,
+     como lo demás).
+   - Grabar igual (`--write-movie`), revisar las fotos de cada plano y
+     convertir a MP4.
+
+   El vídeo de 2:41 del 10/12 (`build/video/sector_cero.avi`) queda como
+   demostración larga, por si hace falta. Lo graba
    `herramientas/grabar_video.gd` con el modo película de Godot
    (`--write-movie`): juega el bot del simulador y el script pone el guion y
    los títulos. Sale en `build/video/sector_cero.avi` (no se sube: 1 GB en
