@@ -512,10 +512,16 @@ ven en el seguimiento hasta acabar (al final sí cuentan).
 último de todo, cuando el juego esté acabado: si aún cambia, habría que
 rehacerlos.
 
-1. **Vídeo demostrativo** (2-4 min).
-2. **Ensayar la defensa** con `presentacion.md`, que ya tiene el guion y las
-   preguntas probables. Repasar que cuente lo nuevo (Kernel Panic, NÚCLEO
-   CERO, el lanzador, el equilibrio con el simulador).
+1. **Vídeo demostrativo: hecho el 10/12** (2:41). Lo graba
+   `herramientas/grabar_video.gd` con el modo película de Godot
+   (`--write-movie`): juega el bot del simulador y el script pone el guion y
+   los títulos. Sale en `build/video/sector_cero.avi` (no se sube: 1 GB en
+   MJPEG); para entregarlo, convertirlo a MP4 (con cualquier editor o
+   HandBrake) y subirlo donde pida el profesor. Si el juego cambia, se vuelve
+   a grabar con el mismo comando (la cabecera del script).
+2. **Ensayar la defensa:** el guion y las preguntas, puestos al día el 10/12
+   en `presentacion.md`, y las diapositivas (un artefacto de Claude, que se
+   descarga en PowerPoint o PDF; el enlace, en la bitácora del 10/12).
 3. **Probar en un ordenador limpio** (sin Godot): instalar con
    `SectorCero_Instalador_vX.exe`, abrir varias versiones desde el
    lanzador, jugar y desinstalar. Y lo mismo en un Linux de verdad con
